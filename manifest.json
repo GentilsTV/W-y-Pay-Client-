@@ -1,14 +1,14 @@
 {
   "id": "./",
-  "name": "WôyôPay Business",
-  "short_name": "WP Business",
-  "description": "Encaissez vos clients par QR code avec WôyôPay Business.",
+  "name": "WôyôPay",
+  "short_name": "WôyôPay",
+  "description": "Envoyez et recevez de l’argent partout en Afrique avec WôyôPay.",
   "lang": "fr",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f5b700",
+  "background_color": "#10261e",
   "theme_color": "#10261e",
   "icons": [
     {
