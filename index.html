@@ -46,23 +46,30 @@ body{background:var(--bg);color:var(--ink);min-height:100vh;padding:env(safe-are
 
 .v{padding:12px 16px 28px;max-width:480px;margin:0 auto}
 
-/* Auth */
-.brand-head{text-align:center;padding:24px 0 18px}
-.brand-logo-img{width:68px;height:68px;border-radius:18px;object-fit:cover;margin-bottom:10px;box-shadow:0 6px 18px rgba(16,38,30,.12);background:var(--ink)}
-.logo{display:inline-flex;align-items:center;gap:6px;font-size:28px;font-weight:800;letter-spacing:-.8px;color:var(--ink)}
-.logo span{background:var(--ink);color:var(--gold);font-size:14px;font-weight:800;padding:4px 10px;border-radius:999px}
-.brand-sub{color:var(--mut);font-size:14px;margin-top:6px}
+/* Auth & PIN Keypad */
+.brand-head{text-align:center;padding:20px 0 14px}
+.brand-logo-img{width:64px;height:64px;border-radius:18px;object-fit:cover;margin-bottom:10px;box-shadow:0 6px 18px rgba(16,38,30,.12);background:var(--ink)}
+.logo{display:inline-flex;align-items:center;gap:6px;font-size:26px;font-weight:800;letter-spacing:-.8px;color:var(--ink)}
+.logo span{background:var(--ink);color:var(--gold);font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px}
+.brand-sub{color:var(--mut);font-size:13.5px;margin-top:6px}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(16,38,30,.03)}
 label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:14px 0 6px}
 input{width:100%;padding:14px 15px;font-size:17px;border:1.5px solid var(--line);border-radius:12px;background:#fafbfa;color:var(--ink)}
 input:focus{background:#fff;border-color:var(--ink);outline:none}
 
+.pin-dots{display:flex;justify-content:center;gap:14px;margin:18px 0 22px}
+.pin-dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);background:transparent;transition:background .15s,transform .15s}
+.pin-dot.filled{background:var(--ink);transform:scale(1.1)}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:0 auto}
+.pin-key{height:58px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:24px;font-weight:700;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(16,38,30,.04)}
+.pin-key:active{background:#e9eeeb;transform:scale(.97)}
+.switch-acc-btn{display:block;margin:18px auto 0;background:none;border:0;color:var(--in);font-size:13.5px;font-weight:700;cursor:pointer;text-decoration:underline}
+
 .btn-primary{width:100%;margin-top:16px;padding:15px 18px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .btn-gold{width:100%;padding:16px 18px;border:0;border-radius:16px;background:var(--gold);color:var(--ink);font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 16px rgba(245,183,0,.28)}
 .btn-gold:active{background:var(--gold-dark);transform:scale(.99)}
 .btn-outline{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
-.btn-danger-soft{width:100%;padding:14px 16px;border:1px solid #f2d3cf;border-radius:14px;background:#fff6f5;color:var(--out);font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 
 /* Balance Hero */
 .balance-box{text-align:center;padding:8px 12px 18px}
@@ -82,7 +89,6 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
 .b-blue{background:var(--blue-bg);color:var(--blue-ink)}
 .b-amber{background:var(--amber-bg);color:var(--amber-ink)}
 .b-orange{background:var(--orange-bg);color:var(--orange-ink)}
-.b-dark{background:#e7ece9;color:var(--ink)}
 .act-label{font-size:12px;font-weight:600;color:var(--ink);line-height:1.25}
 
 /* Promo Banner */
@@ -110,7 +116,7 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
 .pos{color:var(--in)}.neg{color:var(--out)}
 .mut{color:var(--mut);font-size:13.5px;line-height:1.45}
 
-/* Bottom Sheet Modal (Encaisser un client) */
+/* Bottom Sheet Modal */
 .sheet-backdrop{position:fixed;inset:0;background:rgba(16,38,30,.52);z-index:30;display:flex;align-items:flex-end;justify-content:center}
 .sheet-panel{background:#fff;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.18)}
 .sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
@@ -134,7 +140,7 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
 .biz-brand .brand-name span{color:var(--gold)}
 .biz-qr-frame{background:#fff;border-radius:20px;padding:18px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.18);margin:4px auto 14px}
 #qrbox{display:flex;justify-content:center;align-items:center;min-width:210px;min-height:210px}
-.biz-merchant-name{font-size:16px;font-weight:800;color:#fff;margin-top:2px}
+.biz-merchant-name{font-size:17px;font-weight:800;color:#fff;margin-top:2px}
 .biz-merchant-phone{font-size:13px;color:var(--gold);font-weight:700;margin-top:2px;letter-spacing:.5px}
 .biz-card-foot{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14);font-size:11.5px;color:#c7d4ce;display:flex;align-items:center;justify-content:center;gap:6px}
 .btn-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -144,7 +150,7 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
 #scanVid{width:100%;height:100%;object-fit:cover;display:block}
 .scan-frame{position:absolute;inset:18%;border:3px solid var(--gold);border-radius:22px;box-shadow:0 0 0 9999px rgba(0,0,0,.45);pointer-events:none}
 
-/* Envoi de lien (Keypad style capture) */
+/* Envoi de lien */
 .link-preview-box{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--ink);word-break:break-all;text-align:center;font-weight:600;margin-bottom:14px}
 .amt-display{text-align:center;padding:14px 8px;border-bottom:2px solid var(--gold);margin-bottom:16px}
 .amt-display .val{font-size:32px;font-weight:800;color:var(--ink)}
@@ -153,7 +159,7 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
 .key-btn{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 0;font-size:22px;font-weight:700;color:var(--ink);cursor:pointer}
 .key-btn:active{background:#e9eeeb}
 
-/* Paramètres (style capture) */
+/* Paramètres */
 .set-label{font-size:12.5px;font-weight:700;color:var(--mut);margin:14px 4px 8px}
 .set-group{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:10px}
 .set-row{width:100%;display:flex;align-items:center;justify-content:space-between;padding:15px 16px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer;color:var(--ink)}
@@ -170,9 +176,10 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
 .switch input:checked + .slider::before{transform:translateX(20px)}
 .ver-foot{text-align:center;color:var(--mut);font-size:12px;margin-top:16px;line-height:1.7}
 
+.kyc-alert{background:var(--amber-bg);border:1px solid #f0d78c;border-radius:14px;padding:12px 14px;font-size:13px;color:var(--amber-ink);margin-top:12px;line-height:1.45}
+
 #toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:448px;margin:0 auto;background:var(--ink);color:#fff;padding:14px 16px;border-radius:14px;font-size:14px;font-weight:600;z-index:40;text-align:center;box-shadow:0 8px 24px rgba(16,38,30,.22)}
 
-/* Impression de la carte Business */
 @media print{
   body{background:#fff;padding:0}
   header,#v-qr .no-print,#toast{display:none!important}
@@ -195,36 +202,70 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
   <div class="brand-head">
     <img class="brand-logo-img" src="icon-512.png" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1ZVIO6HNibhuojx-5DtLnVqK4Fkrx8Gls&sz=w256'" alt="WôyôPay">
     <div><div class="logo">WôyôPay <span>BUSINESS</span></div></div>
-    <p class="brand-sub">Encaissez vos clients en magasin et à distance.</p>
+    <p class="brand-sub" id="authSub">Encaissez vos clients en magasin et à distance.</p>
   </div>
-  <div class="card">
+
+  <!-- Mode 1 : Utilisateur déjà enregistré sur l'appareil (clavier PIN uniquement, numéro masqué) -->
+  <div id="authQuickPin" hidden>
+    <p style="text-align:center;font-size:14px;font-weight:700;color:var(--ink)">Saisissez votre code secret à 4 chiffres</p>
+    <div class="pin-dots" id="pinDots">
+      <span class="pin-dot"></span>
+      <span class="pin-dot"></span>
+      <span class="pin-dot"></span>
+      <span class="pin-dot"></span>
+    </div>
+    <div class="pin-pad">
+      <button class="pin-key" onclick="pinKey('1')">1</button>
+      <button class="pin-key" onclick="pinKey('2')">2</button>
+      <button class="pin-key" onclick="pinKey('3')">3</button>
+      <button class="pin-key" onclick="pinKey('4')">4</button>
+      <button class="pin-key" onclick="pinKey('5')">5</button>
+      <button class="pin-key" onclick="pinKey('6')">6</button>
+      <button class="pin-key" onclick="pinKey('7')">7</button>
+      <button class="pin-key" onclick="pinKey('8')">8</button>
+      <button class="pin-key" onclick="pinKey('9')">9</button>
+      <button class="pin-key" onclick="pinKey('C')" style="font-size:14px;color:var(--mut)">Effacer</button>
+      <button class="pin-key" onclick="pinKey('0')">0</button>
+      <button class="pin-key" onclick="pinKey('B')">⌫</button>
+    </div>
+    <button class="switch-acc-btn" onclick="switchAccount()">Utiliser un autre numéro</button>
+  </div>
+
+  <!-- Mode 2 : Première connexion (Numéro + Code PIN) -->
+  <div class="card" id="authFullForm">
     <label for="lp">Numéro de téléphone</label>
     <input id="lp" type="tel" inputmode="numeric" placeholder="07 00 00 00 00" autocomplete="tel">
     <label for="lpin">Code PIN à 4 chiffres</label>
     <input id="lpin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="current-password">
     <button class="btn-primary" onclick="login()">Se connecter</button>
-    <p class="mut" style="margin-top:14px;text-align:center">Pas encore de compte ? Créez-le d’abord dans l’application WôyôPay.</p>
+    <p class="mut" style="margin-top:14px;text-align:center">Pas encore de compte ? Créez et déplafonnez d’abord votre compte dans l’application WôyôPay.</p>
   </div>
 </section>
 
 <!-- ACCUEIL BUSINESS -->
 <section id="v-home" class="v" hidden>
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-    <span style="font-size:13px;font-weight:700;color:var(--mut)" id="hp">Compte Business</span>
+    <span style="font-size:13.5px;font-weight:800;color:var(--ink)" id="hp">Compte Business</span>
     <button class="icon-btn" onclick="go('settings','Paramètres')" aria-label="Paramètres">⚙️</button>
   </div>
 
+  <!-- Ouverture du compte Business (Nom du commerce obligatoire + compte WôyôPay déplafonné) -->
   <div class="card" id="open" hidden>
-    <b style="font-size:16px">Aucun compte Business actif</b>
-    <p class="mut" style="margin-top:6px">Activez votre espace marchand pour encaisser vos clients en magasin ou par lien.</p>
-    <button class="btn-primary" onclick="openAcc()">Ouvrir mon compte Business</button>
+    <b style="font-size:16px">Ouvrir mon espace Business</b>
+    <p class="mut" style="margin-top:6px">Le nom de votre commerce apparaîtra sur votre carte QR et dans tous vos mouvements.</p>
+    <div class="kyc-alert">
+      <b>Condition obligatoire :</b> vous devez impérativement disposer d’un <b>compte WôyôPay déplafonné (KYC vérifié)</b> avant d’ouvrir votre compte Business.
+    </div>
+    <label for="bizNameInput">Nom de votre Business / Commerce</label>
+    <input id="bizNameInput" type="text" maxlength="60" placeholder="Ex : Boutique Gentils Services">
+    <button class="btn-primary" onclick="openAcc()">Activer mon compte Business</button>
   </div>
 
   <div id="main" hidden>
     <div class="balance-box">
       <div class="balance-top">
         <span>SOLDE BUSINESS</span>
-        <span class="badge-pill">Marchand</span>
+        <span class="badge-pill" id="bizTitleBadge">Marchand</span>
       </div>
       <div class="balance-amount">
         <span id="bal">…</span>
@@ -351,7 +392,7 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
   </div>
 </section>
 
-<!-- ENVOI DE LIEN DE PAIEMENT À DISTANCE -->
+<!-- ENVOI DE LIEN DE PAIEMENT À DISTANCE (RENDER) -->
 <section id="v-link" class="v" hidden>
   <div class="link-preview-box" id="payLinkText">Chargement du lien…</div>
 
@@ -397,7 +438,7 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
   <div class="tx-list" id="hl"></div>
 </section>
 
-<!-- PARAMÈTRES (DESIGN CAPTURE) -->
+<!-- PARAMÈTRES -->
 <section id="v-settings" class="v" hidden>
   <div class="set-label">Notifications</div>
   <div class="set-group">
@@ -425,7 +466,7 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
       </div>
       <span style="color:var(--mut);font-size:18px">›</span>
     </button>
-    <button class="set-row" onclick="toast('Plafond actuel : 500 000 FCFA/mois (10 000 000 FCFA après vérification KYC).')">
+    <button class="set-row" onclick="toast('Votre compte est déplafonné jusqu’à 10 000 000 FCFA/mois.')">
       <div class="set-row-left">
         <span class="set-ico">📋</span>
         <div><b>Augmenter mes limites</b></div>
@@ -487,7 +528,7 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
   </div>
 
   <div class="ver-foot">
-    Version 1.0.0-WoyoBusiness<br>
+    Version 1.1.0-WoyoBusiness<br>
     Avis de Confidentialité
   </div>
 </section>
@@ -495,10 +536,10 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
 <div id="toast" hidden></div>
 
 <script>
-/* === COLLEZ ICI L’ADRESSE /exec DE VOTRE APPLICATION WEB APPS SCRIPT === */
+/* === ADRESSE /exec DE VOTRE APPLICATION WEB APPS SCRIPT === */
 const API = "https://script.google.com/macros/s/AKfycbyW1HFXK7C_vLhvdNRbroR4-2MUxiAI9vPafCAvJzZ5GgO3PumWbmBMKIGbbqkXx4Y/exec";
-/* === URL DE L'APPLICATION CLIENTE WÔYÔPAY POUR LES LIENS DE PAIEMENT À DISTANCE === */
-const CLIENT_APP_URL = "https://woyopay.netlify.app/";
+/* === HÉBERGEMENT RENDER DE WÔYÔPAY BUSINESS === */
+const APP_URL = "https://w-y-pay-business.onrender.com";
 
 const S = {
   token: sessionStorage.getItem("wp_bt") || "",
@@ -507,6 +548,7 @@ const S = {
   masked: localStorage.getItem("wp_bmask") === "1",
   voice: localStorage.getItem("wp_bvoice") === "1",
   staticQr: localStorage.getItem("wp_bqr_" + (localStorage.getItem("wp_bp") || "")) || "",
+  pinBuf: "",
   linkAmt: "",
   lastBal: null,
   lastTxId: localStorage.getItem("wp_blasttx") || "",
@@ -536,7 +578,7 @@ function toast(m) {
   t.textContent = m;
   t.hidden = false;
   clearTimeout(S.tt);
-  S.tt = setTimeout(() => { t.hidden = true; }, 3500);
+  S.tt = setTimeout(() => { t.hidden = true; }, 3800);
 }
 
 async function act(fn) {
@@ -545,7 +587,6 @@ async function act(fn) {
 }
 
 async function api(p) {
-  if (API.indexOf("COLLEZ") === 0) throw new Error("Configurez l’adresse API dans le fichier.");
   if (S.token) p.token = S.token;
   let r;
   try {
@@ -560,6 +601,45 @@ async function api(p) {
   return r;
 }
 
+function renderAuthMode() {
+  S.pinBuf = "";
+  updatePinDots();
+  const hasSavedPhone = !!norm(S.phone);
+  $("authQuickPin").hidden = !hasSavedPhone;
+  $("authFullForm").hidden = hasSavedPhone;
+  $("authSub").textContent = hasSavedPhone
+    ? ("Bon retour" + (S.bizName ? " • " + S.bizName : ""))
+    : "Encaissez vos clients en magasin et à distance.";
+}
+
+function updatePinDots() {
+  document.querySelectorAll("#pinDots .pin-dot").forEach((dot, idx) => {
+    dot.classList.toggle("filled", idx < S.pinBuf.length);
+  });
+}
+
+function pinKey(k) {
+  if (k === "C") { S.pinBuf = ""; updatePinDots(); return; }
+  if (k === "B") { S.pinBuf = S.pinBuf.slice(0, -1); updatePinDots(); return; }
+  if (S.pinBuf.length >= 4) return;
+  S.pinBuf += k;
+  updatePinDots();
+  if (S.pinBuf.length === 4) {
+    const pin = S.pinBuf;
+    submitLogin(S.phone, pin);
+  }
+}
+
+function switchAccount() {
+  S.phone = "";
+  S.bizName = "";
+  localStorage.removeItem("wp_bp");
+  localStorage.removeItem("wp_bname");
+  $("lp").value = "";
+  $("lpin").value = "";
+  renderAuthMode();
+}
+
 function go(v, t) {
   stopScan();
   document.querySelectorAll(".v").forEach(e => { e.hidden = true; });
@@ -567,6 +647,7 @@ function go(v, t) {
   $("top").hidden = (v === "home" || v === "auth");
   $("title").textContent = t || "";
   scrollTo(0, 0);
+  if (v === "auth") renderAuthMode();
   if (v === "home") home();
   if (v === "qr") qr();
   if (v === "scan") startScan();
@@ -610,34 +691,51 @@ function speakPayment(amount) {
 
 function closePromo() { $("promoBox").hidden = true; }
 
-function login() {
-  act(async () => {
-    const p = norm($("lp").value), pin = $("lpin").value;
+async function submitLogin(phoneVal, pinVal) {
+  try {
+    const p = norm(phoneVal), pin = String(pinVal || "");
     if (!p || !/^\d{4}$/.test(pin)) throw new Error("Entrez votre numéro (10 chiffres) et votre PIN à 4 chiffres.");
     const r = await api({ action: "login", phone: p, pin });
     S.token = r.token;
     S.phone = p;
-    if (r.name) { S.bizName = r.name; localStorage.setItem("wp_bname", r.name); }
+    if (r.businessName) {
+      S.bizName = r.businessName;
+      localStorage.setItem("wp_bname", r.businessName);
+    }
     S.staticQr = localStorage.getItem("wp_bqr_" + p) || "";
     sessionStorage.setItem("wp_bt", r.token);
     localStorage.setItem("wp_bp", p);
     $("lpin").value = "";
+    S.pinBuf = "";
     go("home");
-  });
+  } catch (e) {
+    S.pinBuf = "";
+    updatePinDots();
+    toast(e.message);
+  }
+}
+
+function login() {
+  submitLogin($("lp").value, $("lpin").value);
 }
 
 function logout() {
   stopScan();
   S.token = "";
   sessionStorage.removeItem("wp_bt");
-  $("lp").value = S.phone;
   go("auth");
 }
 
 function openAcc() {
   act(async () => {
-    await api({ action: "open_account", type: "BUSINESS" });
-    toast("Compte Business ouvert.");
+    const businessName = String($("bizNameInput").value || "").trim();
+    if (businessName.length < 2) throw new Error("Entrez le nom de votre Business / Commerce.");
+    const r = await api({ action: "open_account", type: "BUSINESS", businessName });
+    if (r.businessName) {
+      S.bizName = r.businessName;
+      localStorage.setItem("wp_bname", r.businessName);
+    }
+    toast("Compte Business ouvert : " + businessName);
     home();
   });
 }
@@ -673,7 +771,7 @@ function rows(a, limit) {
 }
 
 function home() {
-  $("hp").textContent = "Compte Business • " + fmtPhone(S.phone);
+  $("hp").textContent = (S.bizName || "Compte Business") + " • " + fmtPhone(S.phone);
   act(async () => {
     let b;
     try {
@@ -689,7 +787,12 @@ function home() {
     $("open").hidden = true;
     $("main").hidden = false;
     S.lastBal = b.balance;
-    if (b.name) { S.bizName = b.name; localStorage.setItem("wp_bname", b.name); }
+    if (b.businessName) {
+      S.bizName = b.businessName;
+      localStorage.setItem("wp_bname", b.businessName);
+      $("hp").textContent = b.businessName + " • " + fmtPhone(S.phone);
+      $("bizTitleBadge").textContent = b.businessName;
+    }
     renderBalance();
 
     const me = "BUSINESS_" + S.phone;
@@ -786,9 +889,9 @@ async function startScan() {
   }
 }
 
-/* ---------- Envoi de lien de paiement à distance ---------- */
+/* ---------- Envoi de lien de paiement à distance (Render) ---------- */
 function buildPayUrl(amt) {
-  const base = CLIENT_APP_URL.replace(/\/+$/, "");
+  const base = APP_URL.replace(/\/+$/, "");
   const params = new URLSearchParams({ pay: S.phone });
   if (S.bizName) params.set("name", S.bizName);
   if (amt && Number(amt) > 0) params.set("amount", String(Number(amt)));
