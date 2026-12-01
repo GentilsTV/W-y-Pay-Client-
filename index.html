@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#10261e">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-512.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>WôyôPay Business</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
 <style>
 :root{
   --ink:#10261e;
-  --ink-soft:#25463a;
+  --ink-2:#1b3b2f;
   --gold:#f5b700;
   --gold-dark:#d9a100;
   --bg:#f4f6f5;
@@ -24,13 +25,14 @@
   --out:#c0392b;
   --line:#e6eae7;
   --rose-bg:#fbeaf3;
-  --rose-ink:#a61b66;
   --blue-bg:#e8f3ff;
   --blue-ink:#1665c1;
   --green-bg:#e5f5ec;
   --green-ink:#0d7a4a;
   --amber-bg:#fff6dc;
   --amber-ink:#9a6700;
+  --orange-bg:#fff0e5;
+  --orange-ink:#c85a17;
 }
 *{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--ink);min-height:100vh;padding:env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom))}
@@ -38,71 +40,63 @@ body{background:var(--bg);color:var(--ink);min-height:100vh;padding:env(safe-are
 
 /* Topbar */
 .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--bg);position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(16,38,30,.06)}
-.topbar.dark{background:var(--ink);color:#fff;border-bottom-color:rgba(255,255,255,.08)}
 .topbar-left{display:flex;align-items:center;gap:12px}
 .icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
-.topbar.dark .icon-btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.15);color:#fff}
 .topbar h1{font-size:18px;font-weight:700;letter-spacing:-.2px}
 
-.v{padding:12px 16px 24px;max-width:480px;margin:0 auto}
+.v{padding:12px 16px 28px;max-width:480px;margin:0 auto}
 
 /* Auth */
-.brand-head{text-align:center;padding:26px 0 18px}
-.logo{display:inline-flex;align-items:center;gap:6px;font-size:30px;font-weight:800;letter-spacing:-.8px;color:var(--ink)}
-.logo span{background:var(--ink);color:var(--gold);font-size:15px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.3px}
-.brand-sub{color:var(--mut);font-size:14px;margin-top:8px}
+.brand-head{text-align:center;padding:24px 0 18px}
+.brand-logo-img{width:68px;height:68px;border-radius:18px;object-fit:cover;margin-bottom:10px;box-shadow:0 6px 18px rgba(16,38,30,.12);background:var(--ink)}
+.logo{display:inline-flex;align-items:center;gap:6px;font-size:28px;font-weight:800;letter-spacing:-.8px;color:var(--ink)}
+.logo span{background:var(--ink);color:var(--gold);font-size:14px;font-weight:800;padding:4px 10px;border-radius:999px}
+.brand-sub{color:var(--mut);font-size:14px;margin-top:6px}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(16,38,30,.03)}
 label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:14px 0 6px}
-input{width:100%;padding:14px 15px;font-size:17px;border:1.5px solid var(--line);border-radius:12px;background:#fafbfa;color:var(--ink);transition:border-color .15s,background .15s}
+input{width:100%;padding:14px 15px;font-size:17px;border:1.5px solid var(--line);border-radius:12px;background:#fafbfa;color:var(--ink)}
 input:focus{background:#fff;border-color:var(--ink);outline:none}
-button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
-.btn-primary{width:100%;margin-top:18px;padding:15px 18px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
-.btn-primary:active{transform:scale(.99)}
+.btn-primary{width:100%;margin-top:16px;padding:15px 18px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .btn-gold{width:100%;padding:16px 18px;border:0;border-radius:16px;background:var(--gold);color:var(--ink);font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 16px rgba(245,183,0,.28)}
 .btn-gold:active{background:var(--gold-dark);transform:scale(.99)}
-.btn-outline{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer}
-.btn-danger-soft{width:100%;padding:14px 16px;border:1px solid #f2d3cf;border-radius:14px;background:#fff6f5;color:var(--out);font-size:15px;font-weight:700;cursor:pointer}
+.btn-outline{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-danger-soft{width:100%;padding:14px 16px;border:1px solid #f2d3cf;border-radius:14px;background:#fff6f5;color:var(--out);font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 
 /* Balance Hero */
-.balance-box{text-align:center;padding:12px 12px 18px}
+.balance-box{text-align:center;padding:8px 12px 18px}
 .balance-top{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--mut)}
-.badge-pill{background:var(--green-bg);color:var(--green-ink);font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:0;text-transform:none}
+.badge-pill{background:var(--green-bg);color:var(--green-ink);font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;text-transform:none;letter-spacing:0}
 .balance-amount{font-size:38px;font-weight:800;letter-spacing:-1px;margin:8px 0 6px;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:10px}
-.eye-btn{border:0;background:none;color:var(--mut);font-size:20px;cursor:pointer;padding:4px;border-radius:8px;line-height:1}
-.today-strip{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--mut);margin-top:4px}
+.eye-btn{border:0;background:none;color:var(--mut);font-size:20px;cursor:pointer;padding:4px;line-height:1}
+.today-strip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--mut);margin-top:4px}
 .today-strip b{color:var(--ink)}
 
-/* Quick Actions Grid */
-.actions-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 12px;margin:14px 0}
-.actions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px}
+/* Actions Grid */
+.actions-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 10px;margin:14px 0}
+.actions-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 4px}
 .act-item{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;padding:4px}
-.act-bubble{width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:22px;transition:transform .12s}
-.act-item:active .act-bubble{transform:scale(.94)}
+.act-bubble{width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:21px}
 .b-green{background:var(--green-bg);color:var(--green-ink)}
 .b-blue{background:var(--blue-bg);color:var(--blue-ink)}
 .b-amber{background:var(--amber-bg);color:var(--amber-ink)}
-.b-rose{background:var(--rose-bg);color:var(--rose-ink)}
+.b-orange{background:var(--orange-bg);color:var(--orange-ink)}
 .b-dark{background:#e7ece9;color:var(--ink)}
-.act-label{font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.25}
+.act-label{font-size:12px;font-weight:600;color:var(--ink);line-height:1.25}
 
-/* Promo / Info Banner */
-.promo{border-radius:18px;padding:16px;margin-bottom:16px;position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid rgba(16,38,30,.06)}
-.promo.rose{background:var(--rose-bg)}
-.promo.amber{background:var(--amber-bg)}
-.promo.green{background:var(--green-bg)}
-.promo-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-bottom:6px;background:rgba(255,255,255,.75);color:var(--ink)}
+/* Promo Banner */
+.promo{border-radius:18px;padding:16px;margin-bottom:16px;position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid rgba(16,38,30,.06);background:var(--rose-bg)}
+.promo-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-bottom:6px;background:rgba(255,255,255,.8);color:var(--ink)}
 .promo h3{font-size:15px;font-weight:800;margin-bottom:4px;color:var(--ink)}
 .promo p{font-size:13px;line-height:1.4;color:#394640}
-.promo-close{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.7);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer;line-height:1}
+.promo-close{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.75);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer}
 .promo-icon{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
 
-/* Transactions Feed */
+/* Transactions */
 .section-head{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 10px}
 .section-head h2{font-size:15px;font-weight:800;color:var(--ink)}
 .link-btn{background:none;border:0;color:var(--in);font-size:13px;font-weight:700;cursor:pointer;padding:4px}
-
 .tx-list{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 16px}
 .tx-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 .tx-row:last-child{border-bottom:0}
@@ -116,20 +110,75 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .pos{color:var(--in)}.neg{color:var(--out)}
 .mut{color:var(--mut);font-size:13.5px;line-height:1.45}
 
-/* QR Screen */
-.qr-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;text-align:center}
-#qrbox{display:flex;justify-content:center;align-items:center;padding:14px;background:#fff;border-radius:16px;border:1.5px dashed var(--line);min-height:252px;margin:0 auto 14px;word-break:break-all;font-size:11px}
-.cd-badge{display:inline-flex;align-items:center;gap:6px;background:var(--amber-bg);color:var(--amber-ink);font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;margin-bottom:10px}
+/* Bottom Sheet Modal (Encaisser un client) */
+.sheet-backdrop{position:fixed;inset:0;background:rgba(16,38,30,.52);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet-panel{background:#fff;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.18)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sheet-head h3{font-size:18px;font-weight:800}
+.sheet-close{width:32px;height:32px;border-radius:50%;border:0;background:var(--bg);font-size:18px;cursor:pointer}
+.sheet-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice-card{border:1.5px solid var(--line);border-radius:18px;padding:18px 12px;background:#fafbfa;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px}
+.choice-card:active{border-color:var(--ink);background:var(--amber-bg)}
+.choice-ico{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px}
+.choice-card b{font-size:14px;color:var(--ink);line-height:1.25}
+.choice-card small{font-size:12px;color:var(--mut)}
 
-/* Settings List */
-.set-group{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px}
+/* Carte Business Imprimable avec Logo */
+.biz-card-wrap{background:linear-gradient(155deg,var(--ink) 0%,var(--ink-2) 100%);border-radius:24px;padding:22px 18px 20px;color:#fff;text-align:center;box-shadow:0 14px 30px rgba(16,38,30,.22);position:relative;overflow:hidden;margin-bottom:14px}
+.biz-card-wrap::before{content:"";position:absolute;top:-50px;right:-50px;width:160px;height:160px;border-radius:50%;background:rgba(245,183,0,.12)}
+.biz-card-header{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:14px;position:relative}
+.biz-logo{width:52px;height:52px;border-radius:14px;object-fit:cover;background:#fff;padding:2px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.biz-brand{text-align:left}
+.biz-brand .pay-with{font-size:12px;color:#cbd7d1;font-weight:600}
+.biz-brand .brand-name{font-size:22px;font-weight:800;letter-spacing:-.5px;color:#fff}
+.biz-brand .brand-name span{color:var(--gold)}
+.biz-qr-frame{background:#fff;border-radius:20px;padding:18px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.18);margin:4px auto 14px}
+#qrbox{display:flex;justify-content:center;align-items:center;min-width:210px;min-height:210px}
+.biz-merchant-name{font-size:16px;font-weight:800;color:#fff;margin-top:2px}
+.biz-merchant-phone{font-size:13px;color:var(--gold);font-weight:700;margin-top:2px;letter-spacing:.5px}
+.biz-card-foot{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14);font-size:11.5px;color:#c7d4ce;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* Scanner Camera */
+.scan-wrap{position:relative;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:1/1;margin-bottom:14px}
+#scanVid{width:100%;height:100%;object-fit:cover;display:block}
+.scan-frame{position:absolute;inset:18%;border:3px solid var(--gold);border-radius:22px;box-shadow:0 0 0 9999px rgba(0,0,0,.45);pointer-events:none}
+
+/* Envoi de lien (Keypad style capture) */
+.link-preview-box{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--ink);word-break:break-all;text-align:center;font-weight:600;margin-bottom:14px}
+.amt-display{text-align:center;padding:14px 8px;border-bottom:2px solid var(--gold);margin-bottom:16px}
+.amt-display .val{font-size:32px;font-weight:800;color:var(--ink)}
+.amt-display .sub{font-size:13px;color:var(--mut);margin-top:4px}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.key-btn{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 0;font-size:22px;font-weight:700;color:var(--ink);cursor:pointer}
+.key-btn:active{background:#e9eeeb}
+
+/* Paramètres (style capture) */
+.set-label{font-size:12.5px;font-weight:700;color:var(--mut);margin:14px 4px 8px}
+.set-group{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:10px}
 .set-row{width:100%;display:flex;align-items:center;justify-content:space-between;padding:15px 16px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer;color:var(--ink)}
 .set-row:last-child{border-bottom:0}
-.set-row-left{display:flex;align-items:center;gap:12px}
-.set-row b{display:block;font-size:14.5px;font-weight:700}
+.set-row-left{display:flex;align-items:center;gap:14px}
+.set-ico{font-size:20px;width:28px;text-align:center}
+.set-row b{display:block;font-size:15px;font-weight:600}
 .set-row small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+.switch{position:relative;display:inline-block;width:46px;height:26px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;background:#cfd6d2;border-radius:999px;transition:.2s}
+.slider::before{content:"";position:absolute;height:20px;width:20px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked + .slider{background:var(--in)}
+.switch input:checked + .slider::before{transform:translateX(20px)}
+.ver-foot{text-align:center;color:var(--mut);font-size:12px;margin-top:16px;line-height:1.7}
 
-#toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:448px;margin:0 auto;background:var(--ink);color:#fff;padding:14px 16px;border-radius:14px;font-size:14px;font-weight:600;z-index:20;text-align:center;box-shadow:0 8px 24px rgba(16,38,30,.22)}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:448px;margin:0 auto;background:var(--ink);color:#fff;padding:14px 16px;border-radius:14px;font-size:14px;font-weight:600;z-index:40;text-align:center;box-shadow:0 8px 24px rgba(16,38,30,.22)}
+
+/* Impression de la carte Business */
+@media print{
+  body{background:#fff;padding:0}
+  header,#v-qr .no-print,#toast{display:none!important}
+  #v-qr{display:block!important;padding:20px}
+  .biz-card-wrap{box-shadow:none;border:2px solid var(--ink);max-width:360px;margin:20px auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
@@ -144,8 +193,9 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <!-- CONNEXION -->
 <section id="v-auth" class="v" hidden>
   <div class="brand-head">
-    <div class="logo">WôyôPay <span>BUSINESS</span></div>
-    <p class="brand-sub">Encaissez vos clients par QR code et gérez vos recettes.</p>
+    <img class="brand-logo-img" src="icon-512.png" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1ZVIO6HNibhuojx-5DtLnVqK4Fkrx8Gls&sz=w256'" alt="WôyôPay">
+    <div><div class="logo">WôyôPay <span>BUSINESS</span></div></div>
+    <p class="brand-sub">Encaissez vos clients en magasin et à distance.</p>
   </div>
   <div class="card">
     <label for="lp">Numéro de téléphone</label>
@@ -166,7 +216,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
   <div class="card" id="open" hidden>
     <b style="font-size:16px">Aucun compte Business actif</b>
-    <p class="mut" style="margin-top:6px">Activez votre espace marchand pour encaisser vos clients instantanément par QR code.</p>
+    <p class="mut" style="margin-top:6px">Activez votre espace marchand pour encaisser vos clients en magasin ou par lien.</p>
     <button class="btn-primary" onclick="openAcc()">Ouvrir mon compte Business</button>
   </div>
 
@@ -182,36 +232,40 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
       </div>
       <div>
         <div class="today-strip">
-          <span>Aujourd’hui : <b id="tn">0</b> encaissement(s)</span>
+          <span>Aujourd’hui : <b id="tn">0</b> paiement(s)</span>
           <span>•</span>
           <b id="tt">0 FCFA</b>
         </div>
       </div>
     </div>
 
-    <button class="btn-gold" onclick="go('qr','Encaisser un client')">
+    <button class="btn-gold" onclick="openCollectSheet()">
       <span style="font-size:20px">🔳</span>
-      <span>ENCAISSER PAR QR CODE</span>
+      <span>ENCAISSER UN CLIENT</span>
     </button>
 
     <div class="actions-card">
       <div class="actions-grid">
         <button class="act-item" onclick="go('tc','Vers mon compte Client')">
           <div class="act-bubble b-green">🏦</div>
-          <span class="act-label">Vers compte Client</span>
+          <span class="act-label">Vers Client</span>
+        </button>
+        <button class="act-item" onclick="go('link','Envoi de lien')">
+          <div class="act-bubble b-orange">🔗</div>
+          <span class="act-label">Envoi de lien</span>
         </button>
         <button class="act-item" onclick="go('hist','Encaissements')">
           <div class="act-bubble b-blue">🧾</div>
           <span class="act-label">Encaissements</span>
         </button>
-        <button class="act-item" onclick="go('settings','Paramètres')">
-          <div class="act-bubble b-amber">⚙️</div>
-          <span class="act-label">Paramètres</span>
+        <button class="act-item" onclick="go('qr','Carte Business')">
+          <div class="act-bubble b-amber">🪪</div>
+          <span class="act-label">Carte QR</span>
         </button>
       </div>
     </div>
 
-    <div id="promoBox" class="promo rose">
+    <div id="promoBox" class="promo">
       <div>
         <span class="promo-tag">Tarifs Business</span>
         <h3>0 % jusqu’à 60 000 FCFA</h3>
@@ -231,14 +285,99 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   </div>
 </section>
 
-<!-- QR CODE D'ENCAISSEMENT -->
+<!-- CHOIX : SCANNER OU AFFICHER MA CARTE BUSINESS -->
+<div id="collectSheet" class="sheet-backdrop" hidden onclick="if(event.target===this)closeCollectSheet()">
+  <div class="sheet-panel">
+    <div class="sheet-head">
+      <h3>Encaisser un client</h3>
+      <button class="sheet-close" onclick="closeCollectSheet()" aria-label="Fermer">×</button>
+    </div>
+    <div class="sheet-choices">
+      <button class="choice-card" onclick="closeCollectSheet();go('scan','Scanner un client')">
+        <div class="choice-ico b-blue">📷</div>
+        <b>Scanner le client</b>
+        <small>Scannez le QR code du client</small>
+      </button>
+      <button class="choice-card" onclick="closeCollectSheet();go('qr','Carte Business')">
+        <div class="choice-ico b-amber">🪪</div>
+        <b>Afficher ma carte Business</b>
+        <small>QR fixe du magasin</small>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- CARTE BUSINESS (QR PERMANENT IMPRIMABLE AVEC LOGO) -->
 <section id="v-qr" class="v" hidden>
-  <div class="qr-card">
-    <div class="cd-badge">Actualisation dans <b id="cd">60</b>s</div>
-    <div id="qrbox"></div>
-    <b style="font-size:15px;display:block;margin-bottom:6px">Code QR de votre commerce</b>
-    <p class="mut">Le client scanne ce code avec l’application WôyôPay et saisit le montant à régler.</p>
-    <button class="btn-outline" style="margin-top:16px" onclick="refreshQrNow()">Actualiser le QR code maintenant</button>
+  <div class="biz-card-wrap">
+    <div class="biz-card-header">
+      <img class="biz-logo" src="icon-512.png" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1ZVIO6HNibhuojx-5DtLnVqK4Fkrx8Gls&sz=w256'" alt="Logo WôyôPay">
+      <div class="biz-brand">
+        <div class="pay-with">Payez avec</div>
+        <div class="brand-name">Wôyô<span>Pay</span></div>
+      </div>
+    </div>
+
+    <div class="biz-qr-frame">
+      <div id="qrbox"></div>
+    </div>
+
+    <div class="biz-merchant-name" id="cardBizName">Commerce WôyôPay</div>
+    <div class="biz-merchant-phone" id="cardBizPhone"></div>
+
+    <div class="biz-card-foot">
+      <span>🛡️</span>
+      <span>QR officiel permanent • Scannez pour régler</span>
+    </div>
+  </div>
+
+  <div class="no-print">
+    <p class="mut" style="text-align:center;margin-bottom:14px">Ce QR code est <b>permanent</b> : imprimez cette carte et affichez-la à votre caisse pour faciliter le scan par vos clients.</p>
+    <div class="btn-row-2">
+      <button class="btn-outline" onclick="window.print()">🖨️ Imprimer</button>
+      <button class="btn-primary" style="margin-top:0" onclick="shareBusinessCard()">📤 Partager</button>
+    </div>
+  </div>
+</section>
+
+<!-- SCANNER LE QR D'UN CLIENT -->
+<section id="v-scan" class="v" hidden>
+  <div class="card">
+    <div class="scan-wrap">
+      <video id="scanVid" playsinline muted></video>
+      <div class="scan-frame"></div>
+    </div>
+    <p class="mut" style="text-align:center">Placez le QR code du client dans le cadre pour encaisser.</p>
+  </div>
+</section>
+
+<!-- ENVOI DE LIEN DE PAIEMENT À DISTANCE -->
+<section id="v-link" class="v" hidden>
+  <div class="link-preview-box" id="payLinkText">Chargement du lien…</div>
+
+  <div class="amt-display">
+    <div class="val" id="linkAmtDisplay">Montant libre</div>
+    <div class="sub">Saisir le montant (Optionnel)</div>
+  </div>
+
+  <div class="keypad">
+    <button class="key-btn" onclick="kp('1')">1</button>
+    <button class="key-btn" onclick="kp('2')">2</button>
+    <button class="key-btn" onclick="kp('3')">3</button>
+    <button class="key-btn" onclick="kp('4')">4</button>
+    <button class="key-btn" onclick="kp('5')">5</button>
+    <button class="key-btn" onclick="kp('6')">6</button>
+    <button class="key-btn" onclick="kp('7')">7</button>
+    <button class="key-btn" onclick="kp('8')">8</button>
+    <button class="key-btn" onclick="kp('9')">9</button>
+    <button class="key-btn" onclick="kp('C')" style="font-size:15px;color:var(--mut)">Effacer</button>
+    <button class="key-btn" onclick="kp('0')">0</button>
+    <button class="key-btn" onclick="kp('B')">⌫</button>
+  </div>
+
+  <div class="btn-row-2">
+    <button class="btn-outline" onclick="copyPayLink()">📋 Copier</button>
+    <button class="btn-gold" style="padding:13px 16px;font-size:15px" onclick="sharePayLink()">📤 Partager</button>
   </div>
 </section>
 
@@ -258,46 +397,99 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   <div class="tx-list" id="hl"></div>
 </section>
 
-<!-- PARAMÈTRES -->
+<!-- PARAMÈTRES (DESIGN CAPTURE) -->
 <section id="v-settings" class="v" hidden>
+  <div class="set-label">Notifications</div>
   <div class="set-group">
     <div class="set-row" style="cursor:default">
       <div class="set-row-left">
-        <div class="act-bubble b-dark" style="width:40px;height:40px;font-size:18px">🏪</div>
+        <span class="set-ico">🔊</span>
         <div>
-          <b id="setPhone">Compte Business</b>
-          <small>Espace marchand WôyôPay</small>
+          <b>Annoncer les paiements</b>
+          <small>Annonce vocale à chaque encaissement</small>
         </div>
       </div>
+      <label class="switch">
+        <input type="checkbox" id="voiceToggle" onchange="toggleVoice(this.checked)">
+        <span class="slider"></span>
+      </label>
     </div>
-    <button class="set-row" onclick="go('qr','Encaisser un client')">
+  </div>
+
+  <div class="set-label">Outils professionnels</div>
+  <div class="set-group">
+    <button class="set-row" onclick="go('qr','Carte Business')">
       <div class="set-row-left">
-        <div class="act-bubble b-amber" style="width:40px;height:40px;font-size:18px">🔳</div>
-        <div>
-          <b>Afficher mon QR code</b>
-          <small>QR dynamique valable 60 secondes</small>
-        </div>
+        <span class="set-ico">🔳</span>
+        <div><b>Afficher QR Code</b></div>
       </div>
       <span style="color:var(--mut);font-size:18px">›</span>
     </button>
-    <button class="set-row" onclick="go('hist','Encaissements')">
+    <button class="set-row" onclick="toast('Plafond actuel : 500 000 FCFA/mois (10 000 000 FCFA après vérification KYC).')">
       <div class="set-row-left">
-        <div class="act-bubble b-blue" style="width:40px;height:40px;font-size:18px">🧾</div>
-        <div>
-          <b>Historique des encaissements</b>
-          <small>Consulter vos paiements reçus et transferts</small>
-        </div>
+        <span class="set-ico">📋</span>
+        <div><b>Augmenter mes limites</b></div>
+      </div>
+      <span style="color:var(--mut);font-size:18px">›</span>
+    </button>
+    <button class="set-row" onclick="toast('Documents commerçant : RCCM / DFE / Pièce d’identité.')">
+      <div class="set-row-left">
+        <span class="set-ico">🗂️</span>
+        <div><b>Documents</b></div>
       </div>
       <span style="color:var(--mut);font-size:18px">›</span>
     </button>
   </div>
 
-  <div class="card">
-    <b style="font-size:14px">Règle de commission</b>
-    <p class="mut" style="margin-top:6px">• Paiement ≤ 60 000 FCFA : <b>0 %</b> de frais<br>• Paiement &gt; 60 000 FCFA : <b>1 %</b> prélevé sur le commerçant<br>• Transfert vers votre compte Client : <b>0 FCFA</b></p>
+  <div class="set-label">Sécurité</div>
+  <div class="set-group">
+    <button class="set-row" onclick="toast('Modifiez votre code PIN à 4 chiffres depuis votre application WôyôPay.')">
+      <div class="set-row-left">
+        <span class="set-ico">🔒</span>
+        <div><b>Sécurité</b></div>
+      </div>
+      <span style="color:var(--mut);font-size:18px">›</span>
+    </button>
+    <button class="set-row" onclick="toast('Agent officiel WôyôPay vérifié ✓')">
+      <div class="set-row-left">
+        <span class="set-ico">🛡️</span>
+        <div><b>Vérifier équipe WôyôPay</b></div>
+      </div>
+      <span style="color:var(--mut);font-size:18px">›</span>
+    </button>
   </div>
 
-  <button class="btn-danger-soft" onclick="logout()">Se déconnecter</button>
+  <div class="set-label">Support</div>
+  <div class="set-group">
+    <a class="set-row" href="tel:+2250173110743" style="text-decoration:none">
+      <div class="set-row-left">
+        <span class="set-ico">📞</span>
+        <div><b>Appelez le service client gratuitement</b></div>
+      </div>
+      <span style="color:var(--mut);font-size:18px">›</span>
+    </a>
+    <button class="set-row" onclick="toast('Guides vidéo disponibles prochainement.')">
+      <div class="set-row-left">
+        <span class="set-ico">▶️</span>
+        <div><b>Vidéos de formation</b></div>
+      </div>
+      <span style="color:var(--mut);font-size:18px">›</span>
+    </button>
+  </div>
+
+  <div class="set-group" style="margin-top:16px">
+    <button class="set-row" onclick="logout()">
+      <div class="set-row-left">
+        <span class="set-ico" style="color:var(--out)">↪️</span>
+        <div><b>Déconnectez <span style="color:var(--mut);font-weight:500" id="setLogoutPhone"></span></b></div>
+      </div>
+    </button>
+  </div>
+
+  <div class="ver-foot">
+    Version 1.0.0-WoyoBusiness<br>
+    Avis de Confidentialité
+  </div>
 </section>
 
 <div id="toast" hidden></div>
@@ -305,20 +497,28 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <script>
 /* === COLLEZ ICI L’ADRESSE /exec DE VOTRE APPLICATION WEB APPS SCRIPT === */
 const API = "https://script.google.com/macros/s/AKfycbyW1HFXK7C_vLhvdNRbroR4-2MUxiAI9vPafCAvJzZ5GgO3PumWbmBMKIGbbqkXx4Y/exec";
+/* === URL DE L'APPLICATION CLIENTE WÔYÔPAY POUR LES LIENS DE PAIEMENT À DISTANCE === */
+const CLIENT_APP_URL = "https://woyopay.netlify.app/";
 
 const S = {
   token: sessionStorage.getItem("wp_bt") || "",
   phone: localStorage.getItem("wp_bp") || "",
+  bizName: localStorage.getItem("wp_bname") || "",
   masked: localStorage.getItem("wp_bmask") === "1",
+  voice: localStorage.getItem("wp_bvoice") === "1",
+  staticQr: localStorage.getItem("wp_bqr_" + (localStorage.getItem("wp_bp") || "")) || "",
+  linkAmt: "",
   lastBal: null,
+  lastTxId: localStorage.getItem("wp_blasttx") || "",
   idem: {},
-  tm: null,
-  tt: null,
-  t: 60
+  scanStream: null,
+  scanRaf: null,
+  tt: null
 };
 
 const $ = id => document.getElementById(id);
 const fmt = n => Number(n).toLocaleString("fr-FR").replace(/[\u202f\u00a0]/g, " ") + " FCFA";
+const fmtPhone = p => String(p || "").replace(/(\d{2})(?=\d)/g, "$1 ").trim();
 const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : "i" + Date.now() + Math.random().toString(36).slice(2));
 const norm = v => {
   let s = String(v || "").replace(/\D/g, "");
@@ -361,7 +561,7 @@ async function api(p) {
 }
 
 function go(v, t) {
-  clearInterval(S.tm);
+  stopScan();
   document.querySelectorAll(".v").forEach(e => { e.hidden = true; });
   $("v-" + v).hidden = false;
   $("top").hidden = (v === "home" || v === "auth");
@@ -369,9 +569,17 @@ function go(v, t) {
   scrollTo(0, 0);
   if (v === "home") home();
   if (v === "qr") qr();
+  if (v === "scan") startScan();
+  if (v === "link") initPayLink();
   if (v === "hist") hist();
-  if (v === "settings") $("setPhone").textContent = "Compte Business • " + (S.phone || "");
+  if (v === "settings") {
+    $("voiceToggle").checked = S.voice;
+    $("setLogoutPhone").textContent = S.phone ? "(+225 " + fmtPhone(S.phone) + ")" : "";
+  }
 }
+
+function openCollectSheet() { $("collectSheet").hidden = false; }
+function closeCollectSheet() { $("collectSheet").hidden = true; }
 
 function renderBalance() {
   if (S.lastBal === null) return;
@@ -385,9 +593,22 @@ function toggleMask() {
   renderBalance();
 }
 
-function closePromo() {
-  $("promoBox").hidden = true;
+function toggleVoice(on) {
+  S.voice = !!on;
+  localStorage.setItem("wp_bvoice", S.voice ? "1" : "0");
+  toast(S.voice ? "Annonce vocale des paiements activée." : "Annonce vocale désactivée.");
 }
+
+function speakPayment(amount) {
+  if (!S.voice || !("speechSynthesis" in window)) return;
+  try {
+    const u = new SpeechSynthesisUtterance("Paiement WôyôPay reçu : " + amount + " francs CFA.");
+    u.lang = "fr-FR";
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function closePromo() { $("promoBox").hidden = true; }
 
 function login() {
   act(async () => {
@@ -396,6 +617,8 @@ function login() {
     const r = await api({ action: "login", phone: p, pin });
     S.token = r.token;
     S.phone = p;
+    if (r.name) { S.bizName = r.name; localStorage.setItem("wp_bname", r.name); }
+    S.staticQr = localStorage.getItem("wp_bqr_" + p) || "";
     sessionStorage.setItem("wp_bt", r.token);
     localStorage.setItem("wp_bp", p);
     $("lpin").value = "";
@@ -404,7 +627,7 @@ function login() {
 }
 
 function logout() {
-  clearInterval(S.tm);
+  stopScan();
   S.token = "";
   sessionStorage.removeItem("wp_bt");
   $("lp").value = S.phone;
@@ -428,7 +651,7 @@ function rows(a, limit) {
   const me = "BUSINESS_" + S.phone;
   const list = typeof limit === "number" ? a.slice(0, limit) : a;
   if (!list.length) {
-    return '<p class="mut" style="padding:14px 0">Aucun encaissement pour le moment. Affichez votre QR code pour recevoir un paiement.</p>';
+    return '<p class="mut" style="padding:14px 0">Aucun encaissement pour le moment. Appuyez sur <b>Encaisser un client</b> pour commencer.</p>';
   }
   return list.map(t => {
     const out = t.FromAcc === me;
@@ -450,7 +673,7 @@ function rows(a, limit) {
 }
 
 function home() {
-  $("hp").textContent = "Compte Business • " + S.phone;
+  $("hp").textContent = "Compte Business • " + fmtPhone(S.phone);
   act(async () => {
     let b;
     try {
@@ -466,6 +689,7 @@ function home() {
     $("open").hidden = true;
     $("main").hidden = false;
     S.lastBal = b.balance;
+    if (b.name) { S.bizName = b.name; localStorage.setItem("wp_bname", b.name); }
     renderBalance();
 
     const me = "BUSINESS_" + S.phone;
@@ -475,6 +699,12 @@ function home() {
     $("tn").textContent = todayPays.length;
     $("tt").textContent = fmt(todayPays.reduce((s, x) => s + Number(x.Amount), 0));
     $("recentList").innerHTML = rows(allTx, 5);
+
+    if (todayPays.length && todayPays[0].TxId && todayPays[0].TxId !== S.lastTxId) {
+      if (S.lastTxId) speakPayment(todayPays[0].Amount);
+      S.lastTxId = todayPays[0].TxId;
+      localStorage.setItem("wp_blasttx", S.lastTxId);
+    }
   });
 }
 
@@ -485,35 +715,124 @@ function hist() {
   });
 }
 
-function renderQrCode() {
-  return act(async () => {
-    const r = await api({ action: "qr_generate", type: "BUSINESS" });
+/* ---------- Carte Business : QR code permanent ---------- */
+async function ensureStaticBusinessQr() {
+  if (S.staticQr) return S.staticQr;
+  const r = await api({ action: "qr_generate", type: "BUSINESS" });
+  S.staticQr = r.qr;
+  localStorage.setItem("wp_bqr_" + S.phone, r.qr);
+  return r.qr;
+}
+
+function qr() {
+  act(async () => {
+    $("cardBizName").textContent = S.bizName || "Commerce WôyôPay";
+    $("cardBizPhone").textContent = "+225 " + fmtPhone(S.phone);
+    const code = await ensureStaticBusinessQr();
     const box = $("qrbox");
     box.innerHTML = "";
-    S.t = 60;
-    $("cd").textContent = "60";
     if (window.QRCode) {
-      new QRCode(box, { text: r.qr, width: 220, height: 220 });
+      new QRCode(box, { text: code, width: 210, height: 210, colorDark: "#10261e", colorLight: "#ffffff" });
     } else {
-      box.textContent = r.qr;
+      box.textContent = code;
     }
   });
 }
 
-function qr() {
-  clearInterval(S.tm);
-  renderQrCode();
-  S.tm = setInterval(() => {
-    S.t--;
-    $("cd").textContent = Math.max(S.t, 0);
-    if (S.t <= 0) renderQrCode();
-  }, 1000);
+function shareBusinessCard() {
+  const txt = "Payez " + (S.bizName || "mon commerce") + " avec WôyôPay (" + fmtPhone(S.phone) + ") : " + buildPayUrl("");
+  if (navigator.share) navigator.share({ title: "Carte WôyôPay Business", text: txt }).catch(() => {});
+  else { navigator.clipboard?.writeText(txt); toast("Infos de paiement copiées."); }
 }
 
-function refreshQrNow() {
-  renderQrCode().then(() => toast("Nouveau QR code généré."));
+/* ---------- Scanner un client ---------- */
+function stopScan() {
+  cancelAnimationFrame(S.scanRaf);
+  if (S.scanStream) {
+    S.scanStream.getTracks().forEach(t => t.stop());
+    S.scanStream = null;
+  }
 }
 
+async function startScan() {
+  const vid = $("scanVid");
+  try {
+    S.scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    vid.srcObject = S.scanStream;
+    await vid.play();
+    const cvs = document.createElement("canvas");
+    const ctx = cvs.getContext("2d");
+    const tick = () => {
+      if (!S.scanStream) return;
+      if (vid.readyState === vid.HAVE_ENOUGH_DATA) {
+        cvs.width = vid.videoWidth;
+        cvs.height = vid.videoHeight;
+        ctx.drawImage(vid, 0, 0, cvs.width, cvs.height);
+        const img = ctx.getImageData(0, 0, cvs.width, cvs.height);
+        const qr = window.jsQR && jsQR(img.data, img.width, img.height);
+        if (qr && qr.data) {
+          stopScan();
+          toast("QR client détecté : " + qr.data.split("|")[1]);
+          go("home");
+          return;
+        }
+      }
+      S.scanRaf = requestAnimationFrame(tick);
+    };
+    S.scanRaf = requestAnimationFrame(tick);
+  } catch (e) {
+    toast("Caméra indisponible. Utilisez votre carte Business pour encaisser.");
+    go("qr", "Carte Business");
+  }
+}
+
+/* ---------- Envoi de lien de paiement à distance ---------- */
+function buildPayUrl(amt) {
+  const base = CLIENT_APP_URL.replace(/\/+$/, "");
+  const params = new URLSearchParams({ pay: S.phone });
+  if (S.bizName) params.set("name", S.bizName);
+  if (amt && Number(amt) > 0) params.set("amount", String(Number(amt)));
+  return base + "/?" + params.toString();
+}
+
+function updatePayLinkUi() {
+  $("payLinkText").textContent = buildPayUrl(S.linkAmt);
+  $("linkAmtDisplay").textContent = S.linkAmt ? fmt(S.linkAmt) : "Montant libre";
+}
+
+function initPayLink() {
+  S.linkAmt = "";
+  updatePayLinkUi();
+}
+
+function kp(k) {
+  if (k === "C") S.linkAmt = "";
+  else if (k === "B") S.linkAmt = S.linkAmt.slice(0, -1);
+  else if (S.linkAmt.length < 8) {
+    if (k === "0" && !S.linkAmt) return;
+    S.linkAmt += k;
+  }
+  updatePayLinkUi();
+}
+
+function copyPayLink() {
+  const url = buildPayUrl(S.linkAmt);
+  navigator.clipboard?.writeText(url);
+  toast("Lien de paiement copié !");
+}
+
+function sharePayLink() {
+  const url = buildPayUrl(S.linkAmt);
+  const label = S.linkAmt ? (" de " + fmt(S.linkAmt)) : "";
+  const text = "Réglez votre paiement" + label + " chez " + (S.bizName || "WôyôPay Business") + " via ce lien : " + url;
+  if (navigator.share) {
+    navigator.share({ title: "Lien de paiement WôyôPay", text, url }).catch(() => {});
+  } else {
+    copyPayLink();
+  }
+}
+
+/* ---------- Transfert vers compte Client ---------- */
 function toClient() {
   act(async () => {
     const a = Math.round(+$("ta").value);
