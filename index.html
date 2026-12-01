@@ -14,421 +14,518 @@
 <style>
 :root{
   --ink:#10261e;
-  --ink2:#1b4634;
+  --ink-soft:#25463a;
   --gold:#f5b700;
-  --bg:#f4f6f3;
+  --gold-dark:#d9a100;
+  --bg:#f4f6f5;
   --card:#ffffff;
-  --mut:#68746e;
-  --in:#0e7a4b;
+  --mut:#68756e;
+  --in:#0d7a4a;
   --out:#c0392b;
-  --line:#e4e8e2;
-  --soft-rose:#fcebf3;
-  --rose-ink:#9d174d
+  --line:#e6eae7;
+  --rose-bg:#fbeaf3;
+  --rose-ink:#a61b66;
+  --blue-bg:#e8f3ff;
+  --blue-ink:#1665c1;
+  --green-bg:#e5f5ec;
+  --green-ink:#0d7a4a;
+  --amber-bg:#fff6dc;
+  --amber-ink:#9a6700;
 }
 *{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--ink);min-height:100vh;min-height:100dvh}
+body{background:var(--bg);color:var(--ink);min-height:100vh;padding:env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom))}
 [hidden]{display:none!important}
-button{font:inherit;cursor:pointer;color:inherit}
-svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.scr{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh}
-.bar{display:flex;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;background:var(--ink);color:#fff;position:sticky;top:0;z-index:5}
-.bar button{background:none;border:0;color:#fff;font-size:28px;line-height:1;padding:0 8px}
-.bar b{font-size:18px;flex:1}
-.v{padding:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
-label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
-input{width:100%;padding:14px 15px;font-size:17px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
-input:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
-.b{width:100%;margin-top:16px;padding:15px 18px;border:0;border-radius:16px;background:var(--ink);color:#fff;font-size:17px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.l{width:100%;margin-top:8px;padding:12px;border:0;background:none;color:var(--ink);font-size:15px;text-decoration:underline}
-.mut{color:var(--mut);font-size:14px;line-height:1.4}
 
-/* Connexion */
-.hd{background:linear-gradient(160deg,var(--ink),var(--ink2));padding:calc(40px + env(safe-area-inset-top)) 20px 64px;border-radius:0 0 28px 28px}
-.logo{font-size:34px;font-weight:800;color:#fff;letter-spacing:-1px}
-.logo span{background:var(--gold);color:var(--ink);padding:2px 9px;border-radius:10px;margin-left:6px;font-size:28px}
-.hd p{color:#c4d4cc;margin-top:8px;font-size:15px}
-.au{margin:-38px 16px 0}
+/* Topbar */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--bg);position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(16,38,30,.06)}
+.topbar.dark{background:var(--ink);color:#fff;border-bottom-color:rgba(255,255,255,.08)}
+.topbar-left{display:flex;align-items:center;gap:12px}
+.icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.topbar.dark .icon-btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.15);color:#fff}
+.topbar h1{font-size:18px;font-weight:700;letter-spacing:-.2px}
 
-/* Accueil Business épuré */
-.biz-top{background:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 22px;border-bottom:1px solid var(--line)}
-.biz-nav{display:flex;justify-content:space-between;align-items:center}
-.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#f8faf7;color:var(--ink);font-size:19px;display:grid;place-items:center}
-.biz-tag{background:#eef3ee;color:var(--ink);font-size:13px;font-weight:700;padding:6px 12px;border-radius:20px}
-.bal-box{text-align:center;margin-top:14px}
-.bal-lbl{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--mut);text-transform:uppercase}
-.bal-val{font-size:42px;font-weight:800;letter-spacing:-1px;margin-top:4px;display:flex;justify-content:center;align-items:center;gap:10px}
-.bal-val small{font-size:22px;font-weight:700}
-.bal-eye{background:none;border:0;color:var(--ink);font-size:22px;display:grid;place-items:center;padding:4px}
-.day-pill{display:inline-flex;align-items:center;gap:8px;margin-top:8px;background:#f4f7f5;border:1px solid var(--line);padding:6px 14px;border-radius:20px;font-size:13px;color:var(--mut)}
-.day-pill b{color:var(--ink)}
+.v{padding:12px 16px 24px;max-width:480px;margin:0 auto}
 
-.cta-wrap{padding:16px 16px 6px}
-.cta-main{width:100%;padding:16px 18px;border:0;border-radius:18px;background:var(--gold);color:var(--ink);font-size:16px;font-weight:800;letter-spacing:.3px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 20px rgba(16,38,30,.12)}
-.cta-main svg.i{font-size:22px}
+/* Auth */
+.brand-head{text-align:center;padding:26px 0 18px}
+.logo{display:inline-flex;align-items:center;gap:6px;font-size:30px;font-weight:800;letter-spacing:-.8px;color:var(--ink)}
+.logo span{background:var(--ink);color:var(--gold);font-size:15px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.3px}
+.brand-sub{color:var(--mut);font-size:14px;margin-top:8px}
 
-.act-panel{background:#fff;border-radius:22px;margin:12px 14px;padding:18px 10px;border:1px solid var(--line);box-shadow:0 4px 14px rgba(16,38,30,.04)}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px}
-.tile{background:none;border:0;text-align:center;font-size:12.5px;font-weight:600;color:var(--ink);padding:2px}
-.tile i{width:54px;height:54px;border-radius:18px;margin:0 auto 7px;display:grid;place-items:center;font-size:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(16,38,30,.03)}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:14px 0 6px}
+input{width:100%;padding:14px 15px;font-size:17px;border:1.5px solid var(--line);border-radius:12px;background:#fafbfa;color:var(--ink);transition:border-color .15s,background .15s}
+input:focus{background:#fff;border-color:var(--ink);outline:none}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
-.tip-card{margin:0 14px 14px;background:var(--soft-rose);border-radius:20px;padding:16px;position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #f7d5e5}
-.tip-x{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.75);color:var(--ink);font-size:16px;font-weight:700;display:grid;place-items:center}
-.tip-card h4{font-size:16px;font-weight:800;color:var(--ink)}
-.tip-card p{font-size:13px;color:#3d2c35;margin-top:4px;line-height:1.38;padding-right:16px}
-.tip-ic{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.82);color:var(--rose-ink);display:grid;place-items:center;font-size:25px;flex:none}
+.btn-primary{width:100%;margin-top:18px;padding:15px 18px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary:active{transform:scale(.99)}
+.btn-gold{width:100%;padding:16px 18px;border:0;border-radius:16px;background:var(--gold);color:var(--ink);font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 16px rgba(245,183,0,.28)}
+.btn-gold:active{background:var(--gold-dark);transform:scale(.99)}
+.btn-outline{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer}
+.btn-danger-soft{width:100%;padding:14px 16px;border:1px solid #f2d3cf;border-radius:14px;background:#fff6f5;color:var(--out);font-size:15px;font-weight:700;cursor:pointer}
 
-.hist-box{background:#fff;border-radius:24px 24px 0 0;padding:16px 18px 32px;border-top:1px solid var(--line);min-height:240px}
-.hist-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.hist-hd h3{font-size:15px;font-weight:800;color:var(--mut)}
-.hist-hd button{background:none;border:0;color:var(--ink2);font-size:14px;font-weight:700}
+/* Balance Hero */
+.balance-box{text-align:center;padding:12px 12px 18px}
+.balance-top{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--mut)}
+.badge-pill{background:var(--green-bg);color:var(--green-ink);font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:0;text-transform:none}
+.balance-amount{font-size:38px;font-weight:800;letter-spacing:-1px;margin:8px 0 6px;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.eye-btn{border:0;background:none;color:var(--mut);font-size:20px;cursor:pointer;padding:4px;border-radius:8px;line-height:1}
+.today-strip{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--mut);margin-top:4px}
+.today-strip b{color:var(--ink)}
 
-.row{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line);width:100%;background:none;border-top:0;border-left:0;border-right:0;text-align:left}
-.row:last-child{border:0}
-.row:active{background:#f7f9f7}
-.row-ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:18px;flex:none}
-.row-mid{flex:1;min-width:0}
-.row-mid b{display:block;font-size:14.5px;line-height:1.3;color:var(--ink)}
-.row-mid small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
-.row-amt{font-weight:800;font-size:14.5px;white-space:nowrap}
-.pos{color:var(--in)}.neg{color:var(--ink)}
+/* Quick Actions Grid */
+.actions-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 12px;margin:14px 0}
+.actions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px}
+.act-item{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;padding:4px}
+.act-bubble{width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:22px;transition:transform .12s}
+.act-item:active .act-bubble{transform:scale(.94)}
+.b-green{background:var(--green-bg);color:var(--green-ink)}
+.b-blue{background:var(--blue-bg);color:var(--blue-ink)}
+.b-amber{background:var(--amber-bg);color:var(--amber-ink)}
+.b-rose{background:var(--rose-bg);color:var(--rose-ink)}
+.b-dark{background:#e7ece9;color:var(--ink)}
+.act-label{font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.25}
 
-.kv{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
-.kv:last-child{border:0}
-.kv span{color:var(--mut)}.kv b{text-align:right}
+/* Promo / Info Banner */
+.promo{border-radius:18px;padding:16px;margin-bottom:16px;position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid rgba(16,38,30,.06)}
+.promo.rose{background:var(--rose-bg)}
+.promo.amber{background:var(--amber-bg)}
+.promo.green{background:var(--green-bg)}
+.promo-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-bottom:6px;background:rgba(255,255,255,.75);color:var(--ink)}
+.promo h3{font-size:15px;font-weight:800;margin-bottom:4px;color:var(--ink)}
+.promo p{font-size:13px;line-height:1.4;color:#394640}
+.promo-close{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.7);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer;line-height:1}
+.promo-icon{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
 
-#qrbox{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;background:#fff;border-radius:20px;border:1px solid var(--line);min-height:260px}
-.cd-bar{height:4px;background:#e8ece6;border-radius:4px;margin-top:12px;overflow:hidden}
-.cd-bar i{display:block;height:100%;width:100%;background:var(--gold);transition:width 1s linear}
+/* Transactions Feed */
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 10px}
+.section-head h2{font-size:15px;font-weight:800;color:var(--ink)}
+.link-btn{background:none;border:0;color:var(--in);font-size:13px;font-weight:700;cursor:pointer;padding:4px}
 
-#toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:448px;margin:0 auto;background:var(--ink);color:#fff;padding:14px 16px;border-radius:14px;font-size:14.5px;z-index:20;text-align:center;box-shadow:0 10px 24px rgba(16,38,30,.22)}
-#ov{position:fixed;inset:0;background:rgba(10,20,15,.5);z-index:15;display:flex;align-items:flex-end;justify-content:center}
-#sh{background:#fff;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:82vh;overflow:auto}
-#sh h3{font-size:18px;margin-bottom:8px}
+.tx-list{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 16px}
+.tx-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tx-row:last-child{border-bottom:0}
+.tx-left{display:flex;align-items:center;gap:12px;min-width:0}
+.tx-ico{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex-shrink:0}
+.tx-ico.in{background:var(--green-bg);color:var(--in)}
+.tx-ico.out{background:#fdecea;color:var(--out)}
+.tx-title{font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-sub{font-size:12px;color:var(--mut);margin-top:2px}
+.tx-amt{font-size:14px;font-weight:800;white-space:nowrap;text-align:right}
+.pos{color:var(--in)}.neg{color:var(--out)}
+.mut{color:var(--mut);font-size:13.5px;line-height:1.45}
+
+/* QR Screen */
+.qr-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;text-align:center}
+#qrbox{display:flex;justify-content:center;align-items:center;padding:14px;background:#fff;border-radius:16px;border:1.5px dashed var(--line);min-height:252px;margin:0 auto 14px;word-break:break-all;font-size:11px}
+.cd-badge{display:inline-flex;align-items:center;gap:6px;background:var(--amber-bg);color:var(--amber-ink);font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;margin-bottom:10px}
+
+/* Settings List */
+.set-group{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px}
+.set-row{width:100%;display:flex;align-items:center;justify-content:space-between;padding:15px 16px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer;color:var(--ink)}
+.set-row:last-child{border-bottom:0}
+.set-row-left{display:flex;align-items:center;gap:12px}
+.set-row b{display:block;font-size:14.5px;font-weight:700}
+.set-row small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+
+#toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:448px;margin:0 auto;background:var(--ink);color:#fff;padding:14px 16px;border-radius:14px;font-size:14px;font-weight:600;z-index:20;text-align:center;box-shadow:0 8px 24px rgba(16,38,30,.22)}
 </style>
 </head>
 <body>
-<header id="top" class="bar" hidden><button onclick="go('home')" aria-label="Retour">‹</button><b id="title"></b></header>
 
-<!-- Connexion Business -->
-<section id="v-auth" class="scr" hidden>
-  <div class="hd">
-    <div class="logo">WôyôPay<span>Business</span></div>
-    <p>Encaissez vos clients par QR code et suivez vos recettes en temps réel.</p>
+<header id="top" class="topbar" hidden>
+  <div class="topbar-left">
+    <button class="icon-btn" onclick="go('home')" aria-label="Retour">‹</button>
+    <h1 id="title"></h1>
   </div>
-  <div class="au">
-    <div class="card">
-      <p class="mut">Connectez-vous avec le numéro de votre compte WôyôPay.</p>
-      <label for="lp">Numéro de téléphone</label>
-      <input id="lp" type="tel" inputmode="numeric" placeholder="0700000000" autocomplete="tel">
-      <label for="lpin">Code PIN à 4 chiffres</label>
-      <input id="lpin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password">
-      <button class="b" onclick="login()">Se connecter</button>
-      <p class="mut" style="margin-top:12px">Pas encore de compte ? Créez-le d’abord dans l’application WôyôPay.</p>
-    </div>
+</header>
+
+<!-- CONNEXION -->
+<section id="v-auth" class="v" hidden>
+  <div class="brand-head">
+    <div class="logo">WôyôPay <span>BUSINESS</span></div>
+    <p class="brand-sub">Encaissez vos clients par QR code et gérez vos recettes.</p>
+  </div>
+  <div class="card">
+    <label for="lp">Numéro de téléphone</label>
+    <input id="lp" type="tel" inputmode="numeric" placeholder="07 00 00 00 00" autocomplete="tel">
+    <label for="lpin">Code PIN à 4 chiffres</label>
+    <input id="lpin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="current-password">
+    <button class="btn-primary" onclick="login()">Se connecter</button>
+    <p class="mut" style="margin-top:14px;text-align:center">Pas encore de compte ? Créez-le d’abord dans l’application WôyôPay.</p>
   </div>
 </section>
 
-<!-- Accueil Business -->
-<section id="v-home" class="scr" hidden>
-  <div class="card v" id="open" hidden style="margin:18px 16px">
-    <b>Aucun compte Business pour ce numéro</b>
-    <p class="mut" style="margin-top:6px">Ouvrez-le pour encaisser vos clients par QR code.</p>
-    <button class="b" onclick="openAcc()">Ouvrir mon compte Business</button>
-    <button class="l" onclick="logout()">Se déconnecter</button>
+<!-- ACCUEIL BUSINESS -->
+<section id="v-home" class="v" hidden>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+    <span style="font-size:13px;font-weight:700;color:var(--mut)" id="hp">Compte Business</span>
+    <button class="icon-btn" onclick="go('settings','Paramètres')" aria-label="Paramètres">⚙️</button>
+  </div>
+
+  <div class="card" id="open" hidden>
+    <b style="font-size:16px">Aucun compte Business actif</b>
+    <p class="mut" style="margin-top:6px">Activez votre espace marchand pour encaisser vos clients instantanément par QR code.</p>
+    <button class="btn-primary" onclick="openAcc()">Ouvrir mon compte Business</button>
   </div>
 
   <div id="main" hidden>
-    <div class="biz-top">
-      <div class="biz-nav">
-        <button class="icon-btn" onclick="openMenu()" aria-label="Options du compte" id="iset"></button>
-        <span class="biz-tag" id="hp"></span>
-        <button class="icon-btn" onclick="logout()" aria-label="Se déconnecter" id="iout"></button>
+    <div class="balance-box">
+      <div class="balance-top">
+        <span>SOLDE BUSINESS</span>
+        <span class="badge-pill">Marchand</span>
       </div>
-      <div class="bal-box">
-        <div class="bal-lbl">SOLDE</div>
-        <div class="bal-val">
-          <span id="bal">…</span>
-          <button class="bal-eye" onclick="toggleHide()" aria-label="Afficher ou masquer le solde" id="ieye"></button>
-        </div>
-        <div class="day-pill">
-          <span>Aujourd’hui : <b id="tn">0</b> paiement(s)</span>
-          <span>·</span>
-          <b id="tt">0 F</b>
-        </div>
+      <div class="balance-amount">
+        <span id="bal">…</span>
+        <button class="eye-btn" id="eyeBtn" onclick="toggleMask()" aria-label="Masquer ou afficher le solde">👁️</button>
       </div>
-    </div>
-
-    <div class="cta-wrap">
-      <button class="cta-main" onclick="go('qr','Encaisser un client')">
-        <span id="iqr"></span>
-        <span>ENCAISSER UN CLIENT</span>
-      </button>
-    </div>
-
-    <div class="act-panel">
-      <div class="grid4" id="tiles"></div>
-    </div>
-
-    <div class="tip-card" id="tipCard">
-      <button type="button" class="tip-x" aria-label="Fermer ce conseil" onclick="closeTip()">×</button>
       <div>
-        <h4>Coffre business</h4>
-        <p>Transférez vos recettes vers votre compte Client ou suivez vos encaissements du jour.</p>
+        <div class="today-strip">
+          <span>Aujourd’hui : <b id="tn">0</b> encaissement(s)</span>
+          <span>•</span>
+          <b id="tt">0 FCFA</b>
+        </div>
       </div>
-      <span class="tip-ic" id="itip"></span>
     </div>
 
-    <div class="hist-box">
-      <div class="hist-hd">
-        <h3>Mouvements récents</h3>
-        <button onclick="go('hist','Encaissements')">Tout voir ›</button>
+    <button class="btn-gold" onclick="go('qr','Encaisser un client')">
+      <span style="font-size:20px">🔳</span>
+      <span>ENCAISSER PAR QR CODE</span>
+    </button>
+
+    <div class="actions-card">
+      <div class="actions-grid">
+        <button class="act-item" onclick="go('tc','Vers mon compte Client')">
+          <div class="act-bubble b-green">🏦</div>
+          <span class="act-label">Vers compte Client</span>
+        </button>
+        <button class="act-item" onclick="go('hist','Encaissements')">
+          <div class="act-bubble b-blue">🧾</div>
+          <span class="act-label">Encaissements</span>
+        </button>
+        <button class="act-item" onclick="go('settings','Paramètres')">
+          <div class="act-bubble b-amber">⚙️</div>
+          <span class="act-label">Paramètres</span>
+        </button>
       </div>
-      <div id="hl"></div>
+    </div>
+
+    <div id="promoBox" class="promo rose">
+      <div>
+        <span class="promo-tag">Tarifs Business</span>
+        <h3>0 % jusqu’à 60 000 FCFA</h3>
+        <p>Encaissez sans frais jusqu’à 60 000 FCFA par paiement, puis 1 % au-delà.</p>
+      </div>
+      <div class="promo-icon">💳</div>
+      <button class="promo-close" onclick="closePromo()" aria-label="Fermer">×</button>
+    </div>
+
+    <div class="section-head">
+      <h2>Derniers encaissements</h2>
+      <button class="link-btn" onclick="go('hist','Encaissements')">Tout voir</button>
+    </div>
+    <div class="tx-list" id="recentList">
+      <p class="mut" style="padding:14px 0">Chargement…</p>
     </div>
   </div>
 </section>
 
-<!-- Encaisser par QR -->
-<section id="v-qr" class="scr v" hidden>
-  <div id="qrbox">Chargement…</div>
-  <div class="cd-bar"><i id="cdb"></i></div>
-  <p class="mut" style="text-align:center;margin-top:12px">Le client scanne ce code avec WôyôPay et saisit le montant. Actualisation dans <b id="cd">60</b> s.</p>
-</section>
-
-<!-- Vers mon compte Client -->
-<section id="v-tc" class="scr v" hidden>
-  <div class="card">
-    <p class="mut">Transfert gratuit vers votre compte WôyôPay Client (même numéro).</p>
-    <label for="ta">Montant en FCFA</label>
-    <input id="ta" type="number" inputmode="numeric" min="1" placeholder="0">
-    <button class="b" onclick="toClient()">Transférer (0 FCFA de frais)</button>
+<!-- QR CODE D'ENCAISSEMENT -->
+<section id="v-qr" class="v" hidden>
+  <div class="qr-card">
+    <div class="cd-badge">Actualisation dans <b id="cd">60</b>s</div>
+    <div id="qrbox"></div>
+    <b style="font-size:15px;display:block;margin-bottom:6px">Code QR de votre commerce</b>
+    <p class="mut">Le client scanne ce code avec l’application WôyôPay et saisit le montant à régler.</p>
+    <button class="btn-outline" style="margin-top:16px" onclick="refreshQrNow()">Actualiser le QR code maintenant</button>
   </div>
 </section>
 
-<!-- Chiffres & frais -->
-<section id="v-stats" class="scr v" hidden>
+<!-- TRANSFERT VERS COMPTE CLIENT -->
+<section id="v-tc" class="v" hidden>
   <div class="card">
-    <div class="kv"><span>Encaissements aujourd’hui</span><b id="stDay">0 FCFA</b></div>
-    <div class="kv"><span>Nombre de paiements du jour</span><b id="stCount">0</b></div>
-    <div class="kv"><span>Encaissements ce mois</span><b id="stMonth">0 FCFA</b></div>
-    <div class="kv"><span>Frais jusqu’à 60 000 FCFA</span><b>0 % (Gratuit)</b></div>
-    <div class="kv"><span>Frais au-delà de 60 000 FCFA</span><b>1 % sur le paiement</b></div>
+    <b style="font-size:16px;display:block;margin-bottom:4px">Transférer vers mon compte Client</b>
+    <p class="mut">Transfert instantané vers votre compte WôyôPay Client (même numéro), à <b>0 FCFA</b> de frais.</p>
+    <label for="ta">Montant à transférer (FCFA)</label>
+    <input id="ta" type="number" inputmode="numeric" min="1" placeholder="Ex : 10000">
+    <button class="btn-primary" onclick="toClient()">Transférer gratuitement</button>
   </div>
 </section>
 
-<!-- Historique complet -->
-<section id="v-hist" class="scr v" hidden>
-  <div class="card" style="padding:4px 16px" id="hlFull"></div>
+<!-- HISTORIQUE COMPLET -->
+<section id="v-hist" class="v" hidden>
+  <div class="tx-list" id="hl"></div>
+</section>
+
+<!-- PARAMÈTRES -->
+<section id="v-settings" class="v" hidden>
+  <div class="set-group">
+    <div class="set-row" style="cursor:default">
+      <div class="set-row-left">
+        <div class="act-bubble b-dark" style="width:40px;height:40px;font-size:18px">🏪</div>
+        <div>
+          <b id="setPhone">Compte Business</b>
+          <small>Espace marchand WôyôPay</small>
+        </div>
+      </div>
+    </div>
+    <button class="set-row" onclick="go('qr','Encaisser un client')">
+      <div class="set-row-left">
+        <div class="act-bubble b-amber" style="width:40px;height:40px;font-size:18px">🔳</div>
+        <div>
+          <b>Afficher mon QR code</b>
+          <small>QR dynamique valable 60 secondes</small>
+        </div>
+      </div>
+      <span style="color:var(--mut);font-size:18px">›</span>
+    </button>
+    <button class="set-row" onclick="go('hist','Encaissements')">
+      <div class="set-row-left">
+        <div class="act-bubble b-blue" style="width:40px;height:40px;font-size:18px">🧾</div>
+        <div>
+          <b>Historique des encaissements</b>
+          <small>Consulter vos paiements reçus et transferts</small>
+        </div>
+      </div>
+      <span style="color:var(--mut);font-size:18px">›</span>
+    </button>
+  </div>
+
+  <div class="card">
+    <b style="font-size:14px">Règle de commission</b>
+    <p class="mut" style="margin-top:6px">• Paiement ≤ 60 000 FCFA : <b>0 %</b> de frais<br>• Paiement &gt; 60 000 FCFA : <b>1 %</b> prélevé sur le commerçant<br>• Transfert vers votre compte Client : <b>0 FCFA</b></p>
+  </div>
+
+  <button class="btn-danger-soft" onclick="logout()">Se déconnecter</button>
 </section>
 
 <div id="toast" hidden></div>
-<div id="ov" hidden onclick="if(event.target===this)shut()"><div id="sh"></div></div>
 
 <script>
+/* === COLLEZ ICI L’ADRESSE /exec DE VOTRE APPLICATION WEB APPS SCRIPT === */
 const API = "https://script.google.com/macros/s/AKfycbyW1HFXK7C_vLhvdNRbroR4-2MUxiAI9vPafCAvJzZ5GgO3PumWbmBMKIGbbqkXx4Y/exec";
-
-const IC = {
-  gear: "M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z",
-  out: "M9 21H5V3h4M16 17l5-5-5-5M21 12H9",
-  eye: "M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12zM12 15a3 3 0 100-6 3 3 0 000 6z",
-  eyeoff: "M17.9 17.9A10.1 10.1 0 0112 20C5 20 1 12 1 12a18.5 18.5 0 015.1-5.9M9.9 4.2A9.1 9.1 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.2 3.2M1 1l22 22",
-  scan: "M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2M7 12h10",
-  bank: "M3 10l9-6 9 6M4 10v8M9 10v8M15 10v8M20 10v8M2 20h20",
-  receipt: "M4 2v20l3-2 3 2 2.5-2 2.5 2 3-2 3 2V2l-3 2-2.5-2-2.5 2L10 2l-3 2-3-2zM8 7h8M8 11h8M8 15h5",
-  chart: "M18 20V10M12 20V4M6 20v-6",
-  share: "M4 12v8h16v-8M16 6l-4-4-4 4M12 2v13",
-  vault: "M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zM9 12a2 2 0 104 0 2 2 0 10-4 0",
-  down: "M12 5v14M19 12l-7 7-7-7",
-  up: "M12 19V5M5 12l7-7 7 7"
-};
-const ic = k => `<svg class="i" viewBox="0 0 24 24"><path d="${IC[k]}"/></svg>`;
 
 const S = {
   token: sessionStorage.getItem("wp_bt") || "",
   phone: localStorage.getItem("wp_bp") || "",
-  hide: localStorage.getItem("wp_bh") === "1",
-  bal: 0,
-  txs: [],
-  idem: {}
+  masked: localStorage.getItem("wp_bmask") === "1",
+  lastBal: null,
+  idem: {},
+  tm: null,
+  tt: null,
+  t: 60
 };
+
 const $ = id => document.getElementById(id);
 const fmt = n => Number(n).toLocaleString("fr-FR").replace(/[\u202f\u00a0]/g, " ") + " FCFA";
-const F = n => Number(n).toLocaleString("fr-FR").replace(/[\u202f\u00a0]/g, " ");
-const fp = p => p ? p.replace(/(\d{2})(?=\d)/g, "$1 ") : "";
 const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : "i" + Date.now() + Math.random().toString(36).slice(2));
-const norm = v => { let s = String(v || "").replace(/\D/g, ""); if (s.length === 13 && s.startsWith("225")) s = s.slice(3); return s.length === 10 ? s : ""; };
-const idem = (k, v) => { const key = k + JSON.stringify(v); return S.idem[key] || (S.idem[key] = uuid()); };
+const norm = v => {
+  let s = String(v || "").replace(/\D/g, "");
+  if (s.length === 13 && s.startsWith("225")) s = s.slice(3);
+  return s.length === 10 ? s : "";
+};
+const idem = (k, v) => {
+  const key = k + JSON.stringify(v);
+  return S.idem[key] || (S.idem[key] = uuid());
+};
 const done = (k, v) => delete S.idem[k + JSON.stringify(v)];
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 function toast(m) {
   const t = $("toast");
   t.textContent = m;
   t.hidden = false;
   clearTimeout(S.tt);
-  S.tt = setTimeout(() => t.hidden = true, 3500);
+  S.tt = setTimeout(() => { t.hidden = true; }, 3500);
 }
-function sheet(h) { $("sh").innerHTML = h; $("ov").hidden = false; }
-function shut() { $("ov").hidden = true; }
-async function act(fn) { try { await fn(); } catch (e) { toast(e.message); } }
+
+async function act(fn) {
+  try { await fn(); }
+  catch (e) { toast(e.message); }
+}
+
 async function api(p) {
+  if (API.indexOf("COLLEZ") === 0) throw new Error("Configurez l’adresse API dans le fichier.");
   if (S.token) p.token = S.token;
   let r;
-  try { r = await (await fetch(API, { method: "POST", body: JSON.stringify(p) })).json(); }
-  catch (e) { throw new Error("Connexion impossible. Vérifiez votre réseau."); }
-  if (!r.ok) { if (/Session/.test(r.error || "")) logout(); throw new Error(r.error || "Erreur"); }
+  try {
+    r = await (await fetch(API, { method: "POST", body: JSON.stringify(p) })).json();
+  } catch (e) {
+    throw new Error("Connexion impossible. Vérifiez votre réseau.");
+  }
+  if (!r.ok) {
+    if (/Session/.test(r.error || "")) logout();
+    throw new Error(r.error || "Erreur");
+  }
   return r;
 }
 
 function go(v, t) {
   clearInterval(S.tm);
-  shut();
-  document.querySelectorAll("section").forEach(e => e.hidden = true);
+  document.querySelectorAll(".v").forEach(e => { e.hidden = true; });
   $("v-" + v).hidden = false;
   $("top").hidden = (v === "home" || v === "auth");
   $("title").textContent = t || "";
   scrollTo(0, 0);
   if (v === "home") home();
   if (v === "qr") qr();
-  if (v === "hist") $("hlFull").innerHTML = rows(S.txs);
-  if (v === "stats") paintStats();
+  if (v === "hist") hist();
+  if (v === "settings") $("setPhone").textContent = "Compte Business • " + (S.phone || "");
 }
 
-function login() { act(async () => {
-  const p = norm($("lp").value), pin = $("lpin").value;
-  if (!p || !/^\d{4}$/.test(pin)) throw new Error("Entrez votre numéro (10 chiffres) et votre PIN à 4 chiffres.");
-  const r = await api({ action: "login", phone: p, pin });
-  S.token = r.token; S.phone = p;
-  sessionStorage.setItem("wp_bt", r.token);
-  localStorage.setItem("wp_bp", p);
-  $("lpin").value = "";
-  go("home");
-}); }
-function logout() { S.token = ""; sessionStorage.removeItem("wp_bt"); $("lp").value = S.phone; go("auth"); }
-function openAcc() { act(async () => { await api({ action: "open_account", type: "BUSINESS" }); toast("Compte Business ouvert."); home(); }); }
-
-function toggleHide() {
-  S.hide = !S.hide;
-  localStorage.setItem("wp_bh", S.hide ? "1" : "0");
-  paintBal();
-}
-function paintBal() {
-  $("bal").innerHTML = S.hide ? "••••" : F(S.bal) + "<small> F</small>";
-  $("ieye").innerHTML = ic(S.hide ? "eyeoff" : "eye");
+function renderBalance() {
+  if (S.lastBal === null) return;
+  $("bal").textContent = S.masked ? "•••••• FCFA" : fmt(S.lastBal);
+  $("eyeBtn").textContent = S.masked ? "🙈" : "👁️";
 }
 
-function closeTip() {
-  localStorage.setItem("wp_btip_" + S.phone, "1");
-  $("tipCard").hidden = true;
-}
-function openMenu() {
-  sheet(`<h3>Compte Business</h3>
-    <div class="kv"><span>Numéro rattaché</span><b>${fp(S.phone)}</b></div>
-    <div class="kv"><span>Frais d’encaissement</span><b>0 % ≤ 60 000 F · 1 % &gt; 60 000 F</b></div>
-    <button class="b" onclick="shut();go('tc','Vers mon compte Client')">Transférer vers mon compte Client</button>
-    <button class="l" style="color:var(--out)" onclick="logout()">Se déconnecter</button>`);
-}
-function shareBiz() {
-  const d = { title: "WôyôPay Business", text: "Payez facilement par QR code avec WôyôPay.", url: location.origin };
-  if (navigator.share) navigator.share(d).catch(() => {});
-  else if (navigator.clipboard) { navigator.clipboard.writeText(d.url); toast("Lien copié."); }
+function toggleMask() {
+  S.masked = !S.masked;
+  localStorage.setItem("wp_bmask", S.masked ? "1" : "0");
+  renderBalance();
 }
 
-const TILES = [
-  ["bank", "Vers Client", "#e3f2ec", "#0e7a4b", "go('tc','Vers mon compte Client')"],
-  ["receipt", "Encaissements", "#fff2cc", "#9a6b00", "go('hist','Encaissements')"],
-  ["chart", "Chiffres", "#ece8fc", "#4c3fb5", "go('stats','Mes chiffres')"],
-  ["share", "Partager", "#e5effa", "#195fa8", "shareBiz()"]
-];
-
-const LB = { PAY: "Paiement client reçu", B2C: "Transfert vers compte Client" };
-function rows(a) {
-  const me = "BUSINESS_" + S.phone;
-  if (!a.length) return '<p class="mut" style="padding:16px 0">Aucun encaissement pour le moment. Appuyez sur « Encaisser un client ».</p>';
-  return a.map(t => {
-    const out = t.FromAcc === me;
-    const dt = new Date(t.Ts).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-    const feeTxt = Number(t.Fee) > 0 && !out ? " · frais " + F(t.Fee) + " F" : "";
-    return `<div class="row">
-      <span class="row-ic" style="background:${out ? "#fdecea" : "#e3f5ec"};color:${out ? "var(--out)" : "var(--in)"}">${ic(out ? "up" : "down")}</span>
-      <div class="row-mid"><b>${esc(LB[t.Type] || t.Type)}</b><small>${dt}${feeTxt}</small></div>
-      <span class="row-amt ${out ? "neg" : "pos"}">${out ? "−" : "+"}${F(t.Amount)} F</span>
-    </div>`;
-  }).join("");
+function closePromo() {
+  $("promoBox").hidden = true;
 }
 
-function paintStats() {
-  const me = "BUSINESS_" + S.phone;
-  const now = new Date();
-  const dayPays = S.txs.filter(x => x.Type === "PAY" && x.ToAcc === me && new Date(x.Ts).toDateString() === now.toDateString());
-  const monthPays = S.txs.filter(x => x.Type === "PAY" && x.ToAcc === me && new Date(x.Ts).getMonth() === now.getMonth() && new Date(x.Ts).getFullYear() === now.getFullYear());
-  const daySum = dayPays.reduce((s, x) => s + Number(x.Amount), 0);
-  const monthSum = monthPays.reduce((s, x) => s + Number(x.Amount), 0);
-  $("tn").textContent = dayPays.length;
-  $("tt").textContent = F(daySum) + " F";
-  if ($("stDay")) $("stDay").textContent = fmt(daySum);
-  if ($("stCount")) $("stCount").textContent = String(dayPays.length);
-  if ($("stMonth")) $("stMonth").textContent = fmt(monthSum);
-}
-
-function home() {
-  $("hp").textContent = "Business · " + fp(S.phone);
-  $("iset").innerHTML = ic("gear");
-  $("iout").innerHTML = ic("out");
-  $("iqr").innerHTML = ic("scan");
-  $("itip").innerHTML = ic("vault");
-  $("tipCard").hidden = localStorage.getItem("wp_btip_" + S.phone) === "1";
-  $("tiles").innerHTML = TILES.map(t => `<button class="tile" onclick="${t[4]}"><i style="background:${t[2]};color:${t[3]}">${ic(t[0])}</i>${t[1]}</button>`).join("");
-  paintBal();
-
+function login() {
   act(async () => {
-    let b;
-    try { b = await api({ action: "balance", type: "BUSINESS" }); }
-    catch (e) { if (/introuvable/i.test(e.message)) { $("open").hidden = false; $("main").hidden = true; return; } throw e; }
-    $("open").hidden = true;
-    $("main").hidden = false;
-    S.bal = Number(b.balance || 0);
-    paintBal();
-
-    const h = await api({ action: "history", type: "BUSINESS" });
-    S.txs = h.items || [];
-    paintStats();
-    $("hl").innerHTML = rows(S.txs.slice(0, 12));
+    const p = norm($("lp").value), pin = $("lpin").value;
+    if (!p || !/^\d{4}$/.test(pin)) throw new Error("Entrez votre numéro (10 chiffres) et votre PIN à 4 chiffres.");
+    const r = await api({ action: "login", phone: p, pin });
+    S.token = r.token;
+    S.phone = p;
+    sessionStorage.setItem("wp_bt", r.token);
+    localStorage.setItem("wp_bp", p);
+    $("lpin").value = "";
+    go("home");
   });
 }
 
-function qr() {
-  const run = () => act(async () => {
+function logout() {
+  clearInterval(S.tm);
+  S.token = "";
+  sessionStorage.removeItem("wp_bt");
+  $("lp").value = S.phone;
+  go("auth");
+}
+
+function openAcc() {
+  act(async () => {
+    await api({ action: "open_account", type: "BUSINESS" });
+    toast("Compte Business ouvert.");
+    home();
+  });
+}
+
+const LB = {
+  PAY: "Paiement client reçu",
+  B2C: "Transfert vers compte Client"
+};
+
+function rows(a, limit) {
+  const me = "BUSINESS_" + S.phone;
+  const list = typeof limit === "number" ? a.slice(0, limit) : a;
+  if (!list.length) {
+    return '<p class="mut" style="padding:14px 0">Aucun encaissement pour le moment. Affichez votre QR code pour recevoir un paiement.</p>';
+  }
+  return list.map(t => {
+    const out = t.FromAcc === me;
+    const dateStr = new Date(t.Ts).toLocaleString("fr-FR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+    const feeStr = (!out && Number(t.Fee) > 0) ? " • frais " + fmt(t.Fee) : "";
+    const party = out ? (t.ToName ? " • " + t.ToName : "") : (t.FromName ? " • " + t.FromName : "");
+    return `
+      <div class="tx-row">
+        <div class="tx-left">
+          <div class="tx-ico ${out ? "out" : "in"}">${out ? "↗" : "↙"}</div>
+          <div style="min-width:0">
+            <div class="tx-title">${LB[t.Type] || t.Type}</div>
+            <div class="tx-sub">${dateStr}${party}${feeStr}</div>
+          </div>
+        </div>
+        <div class="tx-amt ${out ? "neg" : "pos"}">${out ? "−" : "+"}${fmt(t.Amount)}</div>
+      </div>`;
+  }).join("");
+}
+
+function home() {
+  $("hp").textContent = "Compte Business • " + S.phone;
+  act(async () => {
+    let b;
+    try {
+      b = await api({ action: "balance", type: "BUSINESS" });
+    } catch (e) {
+      if (/introuvable/i.test(e.message)) {
+        $("open").hidden = false;
+        $("main").hidden = true;
+        return;
+      }
+      throw e;
+    }
+    $("open").hidden = true;
+    $("main").hidden = false;
+    S.lastBal = b.balance;
+    renderBalance();
+
+    const me = "BUSINESS_" + S.phone;
+    const today = new Date().toDateString();
+    const allTx = (await api({ action: "history", type: "BUSINESS" })).items || [];
+    const todayPays = allTx.filter(x => x.Type === "PAY" && x.ToAcc === me && new Date(x.Ts).toDateString() === today);
+    $("tn").textContent = todayPays.length;
+    $("tt").textContent = fmt(todayPays.reduce((s, x) => s + Number(x.Amount), 0));
+    $("recentList").innerHTML = rows(allTx, 5);
+  });
+}
+
+function hist() {
+  act(async () => {
+    const items = (await api({ action: "history", type: "BUSINESS" })).items || [];
+    $("hl").innerHTML = rows(items);
+  });
+}
+
+function renderQrCode() {
+  return act(async () => {
     const r = await api({ action: "qr_generate", type: "BUSINESS" });
     const box = $("qrbox");
     box.innerHTML = "";
     S.t = 60;
-    if (window.QRCode) new QRCode(box, { text: r.qr, width: 220, height: 220 });
-    else box.textContent = r.qr;
     $("cd").textContent = "60";
-    $("cdb").style.width = "100%";
+    if (window.QRCode) {
+      new QRCode(box, { text: r.qr, width: 220, height: 220 });
+    } else {
+      box.textContent = r.qr;
+    }
   });
-  run();
+}
+
+function qr() {
+  clearInterval(S.tm);
+  renderQrCode();
   S.tm = setInterval(() => {
     S.t--;
-    $("cd").textContent = String(Math.max(S.t, 0));
-    $("cdb").style.width = Math.max(S.t, 0) / 60 * 100 + "%";
-    if (S.t <= 0) run();
+    $("cd").textContent = Math.max(S.t, 0);
+    if (S.t <= 0) renderQrCode();
   }, 1000);
 }
 
-function toClient() { act(async () => {
-  const a = Math.round(+$("ta").value);
-  if (!(a > 0)) throw new Error("Entrez un montant.");
-  if (a > S.bal) throw new Error("Solde Business insuffisant.");
-  if (!confirm("Transférer " + fmt(a) + " vers votre compte Client ?\nFrais : 0 FCFA")) return;
-  await api({ action: "business_to_client", amount: a, idem: idem("b", [a]) });
-  done("b", [a]);
-  $("ta").value = "";
-  toast("Transfert effectué.");
-  go("home");
-}); }
+function refreshQrNow() {
+  renderQrCode().then(() => toast("Nouveau QR code généré."));
+}
+
+function toClient() {
+  act(async () => {
+    const a = Math.round(+$("ta").value);
+    if (!(a > 0)) throw new Error("Entrez un montant valide.");
+    if (!confirm("Transférer " + fmt(a) + " vers votre compte Client ?\nFrais : 0 FCFA")) return;
+    await api({ action: "business_to_client", amount: a, idem: idem("b", [a]) });
+    done("b", [a]);
+    $("ta").value = "";
+    toast("Transfert effectué vers votre compte Client.");
+    go("home");
+  });
+}
 
 $("lp").value = S.phone;
 go(S.token ? "home" : "auth");
