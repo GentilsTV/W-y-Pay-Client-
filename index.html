@@ -14,100 +14,104 @@
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
 <style>
 :root{
-  --ink:#10261e;
-  --ink-2:#1b3b2f;
+  --ink:#0f261e;
+  --ink-2:#193d30;
   --gold:#f5b700;
   --gold-dark:#d9a100;
-  --bg:#f4f6f5;
+  --bg:#f2f5f3;
   --card:#ffffff;
-  --mut:#68756e;
+  --mut:#5f6d66;
   --in:#0d7a4a;
   --out:#c0392b;
-  --line:#e6eae7;
-  --rose-bg:#fbeaf3;
-  --blue-bg:#e8f3ff;
+  --line:#e3e8e4;
+  --blue-bg:#e7f2ff;
   --blue-ink:#1665c1;
-  --green-bg:#e5f5ec;
+  --green-bg:#e3f5ec;
   --green-ink:#0d7a4a;
-  --amber-bg:#fff6dc;
-  --amber-ink:#9a6700;
-  --orange-bg:#fff0e5;
+  --amber-bg:#fff5d6;
+  --amber-ink:#966200;
+  --orange-bg:#ffefe3;
   --orange-ink:#c85a17;
 }
 *{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--ink);min-height:100vh;padding:env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom))}
+body{background:linear-gradient(180deg,#eef3f0 0%,var(--bg) 220px);color:var(--ink);min-height:100vh;padding:env(safe-area-inset-top) 0 calc(28px + env(safe-area-inset-bottom))}
 [hidden]{display:none!important}
 
 /* Topbar */
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--bg);position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(16,38,30,.06)}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:rgba(242,245,243,.92);backdrop-filter:blur(10px);position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(15,38,30,.06)}
 .topbar-left{display:flex;align-items:center;gap:12px}
-.icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
-.topbar h1{font-size:18px;font-weight:700;letter-spacing:-.2px}
+.icon-btn{width:40px;height:40px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 6px rgba(15,38,30,.04)}
+.icon-btn:active{transform:scale(.97)}
+.topbar h1{font-size:18px;font-weight:800;letter-spacing:-.25px}
 
-.v{padding:12px 16px 28px;max-width:480px;margin:0 auto}
+.v{padding:14px 16px 32px;max-width:480px;margin:0 auto}
 
 /* Auth & PIN Keypad */
-.brand-head{text-align:center;padding:20px 0 14px}
-.brand-logo-img{width:64px;height:64px;border-radius:18px;object-fit:cover;margin-bottom:10px;box-shadow:0 6px 18px rgba(16,38,30,.12);background:var(--ink)}
-.logo{display:inline-flex;align-items:center;gap:6px;font-size:26px;font-weight:800;letter-spacing:-.8px;color:var(--ink)}
-.logo span{background:var(--ink);color:var(--gold);font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px}
+.brand-head{text-align:center;padding:22px 0 16px}
+.brand-logo-img{width:68px;height:68px;border-radius:20px;object-fit:cover;margin-bottom:10px;box-shadow:0 8px 20px rgba(15,38,30,.14);background:var(--ink)}
+.logo{display:inline-flex;align-items:center;gap:7px;font-size:26px;font-weight:800;letter-spacing:-.8px;color:var(--ink)}
+.logo span{background:var(--ink);color:var(--gold);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.4px}
 .brand-sub{color:var(--mut);font-size:13.5px;margin-top:6px}
 
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(16,38,30,.03)}
-label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:14px 0 6px}
-input{width:100%;padding:14px 15px;font-size:17px;border:1.5px solid var(--line);border-radius:12px;background:#fafbfa;color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 4px 16px rgba(15,38,30,.04)}
+label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:14px 0 6px}
+input{width:100%;padding:14px 15px;font-size:16.5px;border:1.5px solid var(--line);border-radius:13px;background:#fafbfa;color:var(--ink);transition:border-color .15s,background .15s}
 input:focus{background:#fff;border-color:var(--ink);outline:none}
 
 .pin-dots{display:flex;justify-content:center;gap:14px;margin:18px 0 22px}
 .pin-dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);background:transparent;transition:background .15s,transform .15s}
-.pin-dot.filled{background:var(--ink);transform:scale(1.1)}
+.pin-dot.filled{background:var(--ink);transform:scale(1.12)}
 .pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:0 auto}
-.pin-key{height:58px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:24px;font-weight:700;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(16,38,30,.04)}
+.pin-key{height:58px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:23px;font-weight:700;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(15,38,30,.04)}
 .pin-key:active{background:#e9eeeb;transform:scale(.97)}
 .switch-acc-btn{display:block;margin:18px auto 0;background:none;border:0;color:var(--in);font-size:13.5px;font-weight:700;cursor:pointer;text-decoration:underline}
 
-.btn-primary{width:100%;margin-top:16px;padding:15px 18px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
-.btn-gold{width:100%;padding:16px 18px;border:0;border-radius:16px;background:var(--gold);color:var(--ink);font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 16px rgba(245,183,0,.28)}
-.btn-gold:active{background:var(--gold-dark);transform:scale(.99)}
-.btn-outline{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary{width:100%;margin-top:16px;padding:15px 18px;border:0;border-radius:15px;background:var(--ink);color:#fff;font-size:15.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 16px rgba(15,38,30,.14)}
+.btn-primary:active{transform:scale(.99)}
+.btn-gold{width:100%;padding:16px 18px;border:0;border-radius:17px;background:linear-gradient(135deg,#ffd028 0%,var(--gold) 60%,var(--gold-dark) 100%);color:var(--ink);font-size:15.5px;font-weight:800;letter-spacing:.2px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 20px rgba(245,183,0,.3)}
+.btn-gold:active{transform:scale(.99)}
+.btn-outline{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:15px;background:var(--card);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 
-/* Balance Hero */
-.balance-box{text-align:center;padding:8px 12px 18px}
-.balance-top{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--mut)}
-.badge-pill{background:var(--green-bg);color:var(--green-ink);font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;text-transform:none;letter-spacing:0}
-.balance-amount{font-size:38px;font-weight:800;letter-spacing:-1px;margin:8px 0 6px;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:10px}
-.eye-btn{border:0;background:none;color:var(--mut);font-size:20px;cursor:pointer;padding:4px;line-height:1}
-.today-strip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--mut);margin-top:4px}
+.pv{margin-top:12px;padding:11px 13px;background:#f2f6f3;border-radius:12px;font-size:13.5px;color:var(--mut);font-weight:600}
+.pick{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:13px;background:#fafbfa;font-size:16px;text-align:left;cursor:pointer;color:var(--ink)}
+.pick b{flex:1}
+.lg{position:relative;display:inline-grid;place-items:center;border-radius:10px;color:#fff;font-weight:800;overflow:hidden;flex:none}
+.lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:2px}
+
+/* Merchant Header & Balance Hero */
+.biz-header-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.biz-chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:800;color:var(--ink);box-shadow:0 2px 6px rgba(15,38,30,.03)}
+.biz-chip-dot{width:8px;height:8px;border-radius:50%;background:var(--in)}
+
+.balance-card{background:linear-gradient(165deg,#ffffff 0%,#f7faf8 100%);border:1px solid var(--line);border-radius:24px;padding:20px 16px;text-align:center;box-shadow:0 6px 20px rgba(15,38,30,.05);margin-bottom:14px}
+.balance-top{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--mut)}
+.badge-pill{background:var(--green-bg);color:var(--green-ink);font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;text-transform:none;letter-spacing:0}
+.balance-amount{font-size:36px;font-weight:800;letter-spacing:-1px;margin:10px 0 8px;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.eye-btn{border:0;background:rgba(15,38,30,.05);color:var(--ink);width:34px;height:34px;border-radius:10px;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.today-strip{display:inline-flex;align-items:center;gap:8px;background:#f2f6f3;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12.5px;color:var(--mut)}
 .today-strip b{color:var(--ink)}
 
 /* Actions Grid */
-.actions-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 10px;margin:14px 0}
+.actions-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 10px;margin:14px 0 18px;box-shadow:0 3px 14px rgba(15,38,30,.03)}
 .actions-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 4px}
-.act-item{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;padding:4px}
-.act-bubble{width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:21px}
+.act-item{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:4px}
+.act-item:active .act-bubble{transform:scale(.95)}
+.act-bubble{width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:21px;transition:transform .12s}
 .b-green{background:var(--green-bg);color:var(--green-ink)}
 .b-blue{background:var(--blue-bg);color:var(--blue-ink)}
 .b-amber{background:var(--amber-bg);color:var(--amber-ink)}
 .b-orange{background:var(--orange-bg);color:var(--orange-ink)}
-.act-label{font-size:12px;font-weight:600;color:var(--ink);line-height:1.25}
-
-/* Promo Banner */
-.promo{border-radius:18px;padding:16px;margin-bottom:16px;position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid rgba(16,38,30,.06);background:var(--rose-bg)}
-.promo-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-bottom:6px;background:rgba(255,255,255,.8);color:var(--ink)}
-.promo h3{font-size:15px;font-weight:800;margin-bottom:4px;color:var(--ink)}
-.promo p{font-size:13px;line-height:1.4;color:#394640}
-.promo-close{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.75);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer}
-.promo-icon{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.act-label{font-size:12px;font-weight:700;color:var(--ink);line-height:1.25}
 
 /* Transactions */
 .section-head{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 10px}
 .section-head h2{font-size:15px;font-weight:800;color:var(--ink)}
 .link-btn{background:none;border:0;color:var(--in);font-size:13px;font-weight:700;cursor:pointer;padding:4px}
-.tx-list{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 16px}
+.tx-list{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 16px;box-shadow:0 3px 14px rgba(15,38,30,.03)}
 .tx-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 .tx-row:last-child{border-bottom:0}
 .tx-left{display:flex;align-items:center;gap:12px;min-width:0}
-.tx-ico{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex-shrink:0}
+.tx-ico{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex-shrink:0}
 .tx-ico.in{background:var(--green-bg);color:var(--in)}
 .tx-ico.out{background:#fdecea;color:var(--out)}
 .tx-title{font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -117,21 +121,24 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
 .mut{color:var(--mut);font-size:13.5px;line-height:1.45}
 
 /* Bottom Sheet Modal */
-.sheet-backdrop{position:fixed;inset:0;background:rgba(16,38,30,.52);z-index:30;display:flex;align-items:flex-end;justify-content:center}
-.sheet-panel{background:#fff;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.18)}
+.sheet-backdrop{position:fixed;inset:0;background:rgba(15,38,30,.55);backdrop-filter:blur(3px);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet-panel{background:#fff;width:100%;max-width:480px;border-radius:26px 26px 0 0;padding:20px 20px calc(26px + env(safe-area-inset-bottom));box-shadow:0 -12px 32px rgba(0,0,0,.2)}
 .sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 .sheet-head h3{font-size:18px;font-weight:800}
-.sheet-close{width:32px;height:32px;border-radius:50%;border:0;background:var(--bg);font-size:18px;cursor:pointer}
+.sheet-close{width:34px;height:34px;border-radius:50%;border:0;background:var(--bg);font-size:18px;cursor:pointer;color:var(--ink)}
 .sheet-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .choice-card{border:1.5px solid var(--line);border-radius:18px;padding:18px 12px;background:#fafbfa;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px}
 .choice-card:active{border-color:var(--ink);background:var(--amber-bg)}
 .choice-ico{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px}
 .choice-card b{font-size:14px;color:var(--ink);line-height:1.25}
 .choice-card small{font-size:12px;color:var(--mut)}
+.op-list{display:flex;flex-direction:column;gap:8px}
+.op-row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fafbfa;font-size:15px;font-weight:700;cursor:pointer;text-align:left;color:var(--ink)}
+.op-row.on{border-color:var(--ink);background:var(--green-bg)}
 
 /* Carte Business Imprimable avec Logo */
-.biz-card-wrap{background:linear-gradient(155deg,var(--ink) 0%,var(--ink-2) 100%);border-radius:24px;padding:22px 18px 20px;color:#fff;text-align:center;box-shadow:0 14px 30px rgba(16,38,30,.22);position:relative;overflow:hidden;margin-bottom:14px}
-.biz-card-wrap::before{content:"";position:absolute;top:-50px;right:-50px;width:160px;height:160px;border-radius:50%;background:rgba(245,183,0,.12)}
+.biz-card-wrap{background:linear-gradient(155deg,var(--ink) 0%,var(--ink-2) 100%);border-radius:24px;padding:22px 18px 20px;color:#fff;text-align:center;box-shadow:0 14px 30px rgba(15,38,30,.22);position:relative;overflow:hidden;margin-bottom:14px}
+.biz-card-wrap::before{content:"";position:absolute;top:-50px;right:-50px;width:160px;height:160px;border-radius:50%;background:rgba(245,183,0,.14)}
 .biz-card-header{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:14px;position:relative}
 .biz-logo{width:52px;height:52px;border-radius:14px;object-fit:cover;background:#fff;padding:2px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .biz-brand{text-align:left}
@@ -140,18 +147,19 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
 .biz-brand .brand-name span{color:var(--gold)}
 .biz-qr-frame{background:#fff;border-radius:20px;padding:18px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.18);margin:4px auto 14px}
 #qrbox{display:flex;justify-content:center;align-items:center;min-width:210px;min-height:210px}
-.biz-merchant-name{font-size:17px;font-weight:800;color:#fff;margin-top:2px}
-.biz-merchant-phone{font-size:13px;color:var(--gold);font-weight:700;margin-top:2px;letter-spacing:.5px}
+.biz-merchant-name{font-size:18px;font-weight:800;color:#fff;margin-top:4px}
 .biz-card-foot{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14);font-size:11.5px;color:#c7d4ce;display:flex;align-items:center;justify-content:center;gap:6px}
 .btn-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
 /* Scanner Camera */
-.scan-wrap{position:relative;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:1/1;margin-bottom:14px}
+.scan-wrap{position:relative;border-radius:20px;overflow:hidden;background:#0d1914;aspect-ratio:1/1;margin-bottom:14px;display:flex;align-items:center;justify-content:center}
 #scanVid{width:100%;height:100%;object-fit:cover;display:block}
 .scan-frame{position:absolute;inset:18%;border:3px solid var(--gold);border-radius:22px;box-shadow:0 0 0 9999px rgba(0,0,0,.45);pointer-events:none}
+.scan-status{margin-top:10px;padding:11px 13px;border-radius:12px;background:#f4f7f5;color:var(--mut);font-size:13px;text-align:center;line-height:1.45}
 
 /* Envoi de lien */
-.link-preview-box{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--ink);word-break:break-all;text-align:center;font-weight:600;margin-bottom:14px}
+.link-preview-box{background:var(--card);border:1.5px solid var(--line);border-radius:15px;padding:13px 14px;font-size:13px;color:var(--ink);word-break:break-all;text-align:center;font-weight:600;margin-bottom:14px}
+.link-action-url{display:block;color:var(--in);text-decoration:underline;font-weight:700}
 .amt-display{text-align:center;padding:14px 8px;border-bottom:2px solid var(--gold);margin-bottom:16px}
 .amt-display .val{font-size:32px;font-weight:800;color:var(--ink)}
 .amt-display .sub{font-size:13px;color:var(--mut);margin-top:4px}
@@ -161,12 +169,12 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
 
 /* Paramètres */
 .set-label{font-size:12.5px;font-weight:700;color:var(--mut);margin:14px 4px 8px}
-.set-group{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:10px}
+.set-group{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:10px;box-shadow:0 2px 10px rgba(15,38,30,.03)}
 .set-row{width:100%;display:flex;align-items:center;justify-content:space-between;padding:15px 16px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer;color:var(--ink)}
 .set-row:last-child{border-bottom:0}
 .set-row-left{display:flex;align-items:center;gap:14px}
-.set-ico{font-size:20px;width:28px;text-align:center}
-.set-row b{display:block;font-size:15px;font-weight:600}
+.set-ico{width:34px;height:34px;border-radius:10px;background:#f3f6f4;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.set-row b{display:block;font-size:15px;font-weight:700}
 .set-row small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
 .switch{position:relative;display:inline-block;width:46px;height:26px;flex-shrink:0}
 .switch input{opacity:0;width:0;height:0}
@@ -178,7 +186,7 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
 
 .kyc-alert{background:var(--amber-bg);border:1px solid #f0d78c;border-radius:14px;padding:12px 14px;font-size:13px;color:var(--amber-ink);margin-top:12px;line-height:1.45}
 
-#toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:448px;margin:0 auto;background:var(--ink);color:#fff;padding:14px 16px;border-radius:14px;font-size:14px;font-weight:600;z-index:40;text-align:center;box-shadow:0 8px 24px rgba(16,38,30,.22)}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:448px;margin:0 auto;background:var(--ink);color:#fff;padding:14px 16px;border-radius:14px;font-size:14px;font-weight:600;z-index:40;text-align:center;box-shadow:0 8px 24px rgba(15,38,30,.24)}
 
 @media print{
   body{background:#fff;padding:0}
@@ -205,7 +213,7 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
     <p class="brand-sub" id="authSub">Encaissez vos clients en magasin et à distance.</p>
   </div>
 
-  <!-- Mode 1 : Utilisateur déjà enregistré sur l'appareil (clavier PIN uniquement, numéro masqué) -->
+  <!-- Mode 1 : Utilisateur déjà enregistré sur l'appareil -->
   <div id="authQuickPin" hidden>
     <p style="text-align:center;font-size:14px;font-weight:700;color:var(--ink)">Saisissez votre code secret à 4 chiffres</p>
     <div class="pin-dots" id="pinDots">
@@ -244,12 +252,17 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
 
 <!-- ACCUEIL BUSINESS -->
 <section id="v-home" class="v" hidden>
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-    <span style="font-size:13.5px;font-weight:800;color:var(--ink)" id="hp">Compte Business</span>
-    <button class="icon-btn" onclick="go('settings','Paramètres')" aria-label="Paramètres">⚙️</button>
+  <div class="biz-header-bar">
+    <span class="biz-chip"><span class="biz-chip-dot"></span><span id="hp">Compte Business</span></span>
+    <button class="icon-btn" onclick="go('settings','Paramètres')" aria-label="Paramètres">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
   </div>
 
-  <!-- Ouverture du compte Business (Nom du commerce obligatoire + compte WôyôPay déplafonné) -->
+  <!-- Ouverture du compte Business -->
   <div class="card" id="open" hidden>
     <b style="font-size:16px">Ouvrir mon espace Business</b>
     <p class="mut" style="margin-top:6px">Le nom de votre commerce apparaîtra sur votre carte QR et dans tous vos mouvements.</p>
@@ -262,14 +275,14 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
   </div>
 
   <div id="main" hidden>
-    <div class="balance-box">
+    <div class="balance-card">
       <div class="balance-top">
         <span>SOLDE BUSINESS</span>
         <span class="badge-pill" id="bizTitleBadge">Marchand</span>
       </div>
       <div class="balance-amount">
         <span id="bal">…</span>
-        <button class="eye-btn" id="eyeBtn" onclick="toggleMask()" aria-label="Masquer ou afficher le solde">👁️</button>
+        <button class="eye-btn" id="eyeBtn" onclick="toggleMask()" aria-label="Masquer ou afficher le solde">👁</button>
       </div>
       <div>
         <div class="today-strip">
@@ -281,39 +294,61 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
     </div>
 
     <button class="btn-gold" onclick="openCollectSheet()">
-      <span style="font-size:20px">🔳</span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+        <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+        <path d="M14 14h3v3h-3z"></path>
+        <path d="M20 14v7h-6"></path>
+      </svg>
       <span>ENCAISSER UN CLIENT</span>
     </button>
 
     <div class="actions-card">
       <div class="actions-grid">
         <button class="act-item" onclick="go('tc','Vers mon compte Client')">
-          <div class="act-bubble b-green">🏦</div>
+          <div class="act-bubble b-green">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18"></path>
+              <path d="M5 21V7l7-4 7 4v14"></path>
+              <path d="M9 10h1"></path>
+              <path d="M14 10h1"></path>
+              <path d="M9 14h1"></path>
+              <path d="M14 14h1"></path>
+            </svg>
+          </div>
           <span class="act-label">Vers Client</span>
         </button>
+        <button class="act-item" onclick="go('mm','Vers Mobile Money')">
+          <div class="act-bubble b-blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="7" y="2" width="10" height="20" rx="2"></rect>
+              <path d="M11 18h2"></path>
+            </svg>
+          </div>
+          <span class="act-label">Mobile Money</span>
+        </button>
         <button class="act-item" onclick="go('link','Envoi de lien')">
-          <div class="act-bubble b-orange">🔗</div>
+          <div class="act-bubble b-orange">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+          </div>
           <span class="act-label">Envoi de lien</span>
         </button>
-        <button class="act-item" onclick="go('hist','Encaissements')">
-          <div class="act-bubble b-blue">🧾</div>
-          <span class="act-label">Encaissements</span>
-        </button>
         <button class="act-item" onclick="go('qr','Carte Business')">
-          <div class="act-bubble b-amber">🪪</div>
+          <div class="act-bubble b-amber">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+              <circle cx="8" cy="12" r="2"></circle>
+              <path d="M13 10h5"></path>
+              <path d="M13 14h4"></path>
+            </svg>
+          </div>
           <span class="act-label">Carte QR</span>
         </button>
       </div>
-    </div>
-
-    <div id="promoBox" class="promo">
-      <div>
-        <span class="promo-tag">Tarifs Business</span>
-        <h3>0 % jusqu’à 60 000 FCFA</h3>
-        <p>Encaissez sans frais jusqu’à 60 000 FCFA par paiement, puis 1 % au-delà.</p>
-      </div>
-      <div class="promo-icon">💳</div>
-      <button class="promo-close" onclick="closePromo()" aria-label="Fermer">×</button>
     </div>
 
     <div class="section-head">
@@ -335,12 +370,24 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
     </div>
     <div class="sheet-choices">
       <button class="choice-card" onclick="closeCollectSheet();go('scan','Scanner un client')">
-        <div class="choice-ico b-blue">📷</div>
+        <div class="choice-ico b-blue">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+        </div>
         <b>Scanner le client</b>
         <small>Scannez le QR code du client</small>
       </button>
       <button class="choice-card" onclick="closeCollectSheet();go('qr','Carte Business')">
-        <div class="choice-ico b-amber">🪪</div>
+        <div class="choice-ico b-amber">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <path d="M14 14h7v7h-7z"></path>
+          </svg>
+        </div>
         <b>Afficher ma carte Business</b>
         <small>QR fixe du magasin</small>
       </button>
@@ -348,7 +395,18 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
   </div>
 </div>
 
-<!-- CARTE BUSINESS (QR PERMANENT IMPRIMABLE AVEC LOGO) -->
+<!-- SÉLECTION OPÉRATEUR MOBILE MONEY -->
+<div id="opSheet" class="sheet-backdrop" hidden onclick="if(event.target===this)closeOpSheet()">
+  <div class="sheet-panel">
+    <div class="sheet-head">
+      <h3>Réseau du bénéficiaire</h3>
+      <button class="sheet-close" onclick="closeOpSheet()" aria-label="Fermer">×</button>
+    </div>
+    <div class="op-list" id="opList"></div>
+  </div>
+</div>
+
+<!-- CARTE BUSINESS (QR PERMANENT IMPRIMABLE AVEC LOGO, NUMÉRO MASQUÉ) -->
 <section id="v-qr" class="v" hidden>
   <div class="biz-card-wrap">
     <div class="biz-card-header">
@@ -364,7 +422,6 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
     </div>
 
     <div class="biz-merchant-name" id="cardBizName">Commerce WôyôPay</div>
-    <div class="biz-merchant-phone" id="cardBizPhone"></div>
 
     <div class="biz-card-foot">
       <span>🛡️</span>
@@ -375,8 +432,8 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
   <div class="no-print">
     <p class="mut" style="text-align:center;margin-bottom:14px">Ce QR code est <b>permanent</b> : imprimez cette carte et affichez-la à votre caisse pour faciliter le scan par vos clients.</p>
     <div class="btn-row-2">
-      <button class="btn-outline" onclick="window.print()">🖨️ Imprimer</button>
-      <button class="btn-primary" style="margin-top:0" onclick="shareBusinessCard()">📤 Partager</button>
+      <button class="btn-outline" onclick="window.print()">Imprimer</button>
+      <button class="btn-primary" style="margin-top:0" onclick="shareBusinessCard()">Partager</button>
     </div>
   </div>
 </section>
@@ -388,13 +445,16 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
       <video id="scanVid" playsinline muted></video>
       <div class="scan-frame"></div>
     </div>
-    <p class="mut" style="text-align:center">Placez le QR code du client dans le cadre pour encaisser.</p>
+    <div class="scan-status" id="scanStatus">Activation de la caméra… Autorisez l’accès caméra si demandé.</div>
+    <button class="btn-outline" style="margin-top:12px" onclick="go('qr','Carte Business')">Afficher ma carte Business plutôt</button>
   </div>
 </section>
 
-<!-- ENVOI DE LIEN DE PAIEMENT À DISTANCE (RENDER) -->
+<!-- ENVOI DE LIEN DE PAIEMENT VERS WÔYÔPAY CLIENT -->
 <section id="v-link" class="v" hidden>
-  <div class="link-preview-box" id="payLinkText">Chargement du lien…</div>
+  <div class="link-preview-box">
+    <a class="link-action-url" id="payLinkText" href="#pay" onclick="openPayLinkInClient(event)">Chargement du lien…</a>
+  </div>
 
   <div class="amt-display">
     <div class="val" id="linkAmtDisplay">Montant libre</div>
@@ -417,19 +477,42 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
   </div>
 
   <div class="btn-row-2">
-    <button class="btn-outline" onclick="copyPayLink()">📋 Copier</button>
-    <button class="btn-gold" style="padding:13px 16px;font-size:15px" onclick="sharePayLink()">📤 Partager</button>
+    <button class="btn-outline" onclick="copyPayLink()">Copier</button>
+    <button class="btn-gold" style="padding:13px 16px;font-size:15px" onclick="sharePayLink()">Partager</button>
   </div>
 </section>
 
-<!-- TRANSFERT VERS COMPTE CLIENT -->
+<!-- TRANSFERT VERS COMPTE CLIENT (FRAIS 0,60 %) -->
 <section id="v-tc" class="v" hidden>
   <div class="card">
     <b style="font-size:16px;display:block;margin-bottom:4px">Transférer vers mon compte Client</b>
-    <p class="mut">Transfert instantané vers votre compte WôyôPay Client (même numéro), à <b>0 FCFA</b> de frais.</p>
+    <p class="mut">Transfert instantané vers votre compte WôyôPay Client, avec <b>0,60 %</b> de frais.</p>
     <label for="ta">Montant à transférer (FCFA)</label>
-    <input id="ta" type="number" inputmode="numeric" min="1" placeholder="Ex : 10000">
-    <button class="btn-primary" onclick="toClient()">Transférer gratuitement</button>
+    <input id="ta" type="number" inputmode="numeric" min="1" placeholder="Ex : 10000" oninput="pvTc()">
+    <div class="pv" id="tcf">Frais : 0,60 %</div>
+    <button class="btn-primary" onclick="toClient()">Transférer vers Client</button>
+  </div>
+</section>
+
+<!-- TRANSFERT VERS MOBILE MONEY -->
+<section id="v-mm" class="v" hidden>
+  <div class="card">
+    <b style="font-size:16px;display:block;margin-bottom:4px">Transfert vers Mobile Money</b>
+    <p class="mut">Envoyez directement depuis votre solde Business vers un compte Mobile Money.</p>
+    <label>Réseau du bénéficiaire</label>
+    <button type="button" class="pick" onclick="openOpSheet()">
+      <span id="mol"></span>
+      <b id="mon">Wave</b>
+      <span style="color:var(--mut);font-size:18px">›</span>
+    </button>
+    <label for="mn">Nom du bénéficiaire</label>
+    <input id="mn" type="text" autocomplete="off" placeholder="Ex : Koffi Ange">
+    <label for="mp">Numéro du bénéficiaire</label>
+    <input id="mp" type="tel" inputmode="numeric" placeholder="07 00 00 00 00">
+    <label for="ma">Montant reçu par le bénéficiaire (FCFA)</label>
+    <input id="ma" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="0" oninput="this.value=this.value.replace(/\D/g,'');pvMm()">
+    <div class="pv" id="mf">Frais : 3 %</div>
+    <button class="btn-primary" onclick="sendMm()">Envoyer</button>
   </div>
 </section>
 
@@ -444,7 +527,13 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
   <div class="set-group">
     <div class="set-row" style="cursor:default">
       <div class="set-row-left">
-        <span class="set-ico">🔊</span>
+        <span class="set-ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </span>
         <div>
           <b>Annoncer les paiements</b>
           <small>Annonce vocale à chaque encaissement</small>
@@ -461,22 +550,29 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
   <div class="set-group">
     <button class="set-row" onclick="go('qr','Carte Business')">
       <div class="set-row-left">
-        <span class="set-ico">🔳</span>
+        <span class="set-ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <path d="M14 14h7v7h-7z"></path>
+          </svg>
+        </span>
         <div><b>Afficher QR Code</b></div>
       </div>
       <span style="color:var(--mut);font-size:18px">›</span>
     </button>
-    <button class="set-row" onclick="toast('Votre compte est déplafonné jusqu’à 10 000 000 FCFA/mois.')">
+    <button class="set-row" onclick="go('hist','Encaissements')">
       <div class="set-row-left">
-        <span class="set-ico">📋</span>
-        <div><b>Augmenter mes limites</b></div>
-      </div>
-      <span style="color:var(--mut);font-size:18px">›</span>
-    </button>
-    <button class="set-row" onclick="toast('Documents commerçant : RCCM / DFE / Pièce d’identité.')">
-      <div class="set-row-left">
-        <span class="set-ico">🗂️</span>
-        <div><b>Documents</b></div>
+        <span class="set-ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="8" y1="13" x2="16" y2="13"></line>
+            <line x1="8" y1="17" x2="16" y2="17"></line>
+          </svg>
+        </span>
+        <div><b>Historique complet</b></div>
       </div>
       <span style="color:var(--mut);font-size:18px">›</span>
     </button>
@@ -486,14 +582,23 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
   <div class="set-group">
     <button class="set-row" onclick="toast('Modifiez votre code PIN à 4 chiffres depuis votre application WôyôPay.')">
       <div class="set-row-left">
-        <span class="set-ico">🔒</span>
+        <span class="set-ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </span>
         <div><b>Sécurité</b></div>
       </div>
       <span style="color:var(--mut);font-size:18px">›</span>
     </button>
     <button class="set-row" onclick="toast('Agent officiel WôyôPay vérifié ✓')">
       <div class="set-row-left">
-        <span class="set-ico">🛡️</span>
+        <span class="set-ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </span>
         <div><b>Vérifier équipe WôyôPay</b></div>
       </div>
       <span style="color:var(--mut);font-size:18px">›</span>
@@ -504,14 +609,22 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
   <div class="set-group">
     <a class="set-row" href="tel:+2250173110743" style="text-decoration:none">
       <div class="set-row-left">
-        <span class="set-ico">📞</span>
+        <span class="set-ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.81.37 1.6.72 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.74.35 1.53.6 2.34.72A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+        </span>
         <div><b>Appelez le service client gratuitement</b></div>
       </div>
       <span style="color:var(--mut);font-size:18px">›</span>
     </a>
     <button class="set-row" onclick="toast('Guides vidéo disponibles prochainement.')">
       <div class="set-row-left">
-        <span class="set-ico">▶️</span>
+        <span class="set-ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+        </span>
         <div><b>Vidéos de formation</b></div>
       </div>
       <span style="color:var(--mut);font-size:18px">›</span>
@@ -521,14 +634,20 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
   <div class="set-group" style="margin-top:16px">
     <button class="set-row" onclick="logout()">
       <div class="set-row-left">
-        <span class="set-ico" style="color:var(--out)">↪️</span>
-        <div><b>Déconnectez <span style="color:var(--mut);font-weight:500" id="setLogoutPhone"></span></b></div>
+        <span class="set-ico" style="background:#fdecea;color:var(--out)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+        </span>
+        <div><b>Déconnexion du compte Business</b></div>
       </div>
     </button>
   </div>
 
   <div class="ver-foot">
-    Version 1.1.0-WoyoBusiness<br>
+    Version 1.4.0-WoyoBusiness<br>
     Avis de Confidentialité
   </div>
 </section>
@@ -537,9 +656,24 @@ input:focus{background:#fff;border-color:var(--ink);outline:none}
 
 <script>
 /* === ADRESSE /exec DE VOTRE APPLICATION WEB APPS SCRIPT === */
-const API = "https://script.google.com/macros/s/AKfycbyW1HFXK7C_vLhvdNRbroR4-2MUxiAI9vPafCAvJzZ5GgO3PumWbmBMKIGbbqkXx4Y/exec";
-/* === HÉBERGEMENT RENDER DE WÔYÔPAY BUSINESS === */
-const APP_URL = "https://w-y-pay-business.onrender.com";
+const API = "https://script.google.com/macros/s/AKfycbxbTrJ_qGwZchnaG6tM4cJcyHvHG7pChCmPYLVr56KA2FIToL5PbVeBinsY3QS6m0S4uA/exec";
+/* === APPLICATION WÔYÔPAY CLIENT POUR RÉGLER VIA LE LIEN DE PAIEMENT === */
+const CLIENT_APP_URL = "https://w-y-pay-client.onrender.com";
+
+/* === LOGOS GOOGLE DRIVE === */
+const DRV = id => `https://drive.google.com/thumbnail?id=${id}&sz=w200`;
+const OPS = {
+  wave: ["Wave", "#1dc8ff", "W", "1ua3M26xYVe5Lb4lkCPnWZ9oevkyxsBaf"],
+  orange: ["Orange Money", "#ff7900", "O", "1D8CbVqS_msBn0ljk-4petozkQr10H_r_"],
+  mtn: ["MTN Money", "#ffcc00", "M", "1JtwCgdnuY1M511SjZ4zIbuKDRza5iI60"],
+  moov: ["Moov Money", "#0a6ebd", "M", "161hhjPgdhoRWVSo40eaZxOeRrJuvDIYm"]
+};
+const logo = (k, s) => {
+  const id = OPS[k][3];
+  const src = id ? DRV(id) : `logos/${k}.png`;
+  const fb = id ? `this.onerror=function(){this.remove()};this.src='https://lh3.googleusercontent.com/d/${id}'` : "this.remove()";
+  return `<span class="lg" style="width:${s}px;height:${s}px;background:${OPS[k][1]};font-size:${s * .45}px">${OPS[k][2]}<img src="${src}" alt="" onerror="${fb}"></span>`;
+};
 
 const S = {
   token: sessionStorage.getItem("wp_bt") || "",
@@ -548,6 +682,7 @@ const S = {
   masked: localStorage.getItem("wp_bmask") === "1",
   voice: localStorage.getItem("wp_bvoice") === "1",
   staticQr: localStorage.getItem("wp_bqr_" + (localStorage.getItem("wp_bp") || "")) || "",
+  op: "wave",
   pinBuf: "",
   linkAmt: "",
   lastBal: null,
@@ -560,7 +695,6 @@ const S = {
 
 const $ = id => document.getElementById(id);
 const fmt = n => Number(n).toLocaleString("fr-FR").replace(/[\u202f\u00a0]/g, " ") + " FCFA";
-const fmtPhone = p => String(p || "").replace(/(\d{2})(?=\d)/g, "$1 ").trim();
 const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : "i" + Date.now() + Math.random().toString(36).slice(2));
 const norm = v => {
   let s = String(v || "").replace(/\D/g, "");
@@ -652,10 +786,11 @@ function go(v, t) {
   if (v === "qr") qr();
   if (v === "scan") startScan();
   if (v === "link") initPayLink();
+  if (v === "tc") { $("ta").value = ""; pvTc(); }
+  if (v === "mm") { setOp(S.op); $("ma").value = ""; pvMm(); }
   if (v === "hist") hist();
   if (v === "settings") {
     $("voiceToggle").checked = S.voice;
-    $("setLogoutPhone").textContent = S.phone ? "(+225 " + fmtPhone(S.phone) + ")" : "";
   }
 }
 
@@ -665,7 +800,7 @@ function closeCollectSheet() { $("collectSheet").hidden = true; }
 function renderBalance() {
   if (S.lastBal === null) return;
   $("bal").textContent = S.masked ? "•••••• FCFA" : fmt(S.lastBal);
-  $("eyeBtn").textContent = S.masked ? "🙈" : "👁️";
+  $("eyeBtn").textContent = S.masked ? "🙈" : "👁";
 }
 
 function toggleMask() {
@@ -688,8 +823,6 @@ function speakPayment(amount) {
     window.speechSynthesis.speak(u);
   } catch (e) {}
 }
-
-function closePromo() { $("promoBox").hidden = true; }
 
 async function submitLogin(phoneVal, pinVal) {
   try {
@@ -742,7 +875,10 @@ function openAcc() {
 
 const LB = {
   PAY: "Paiement client reçu",
-  B2C: "Transfert vers compte Client"
+  B2C: "Transfert vers compte Client",
+  PAYOUT_HOLD: "Transfert Mobile Money",
+  JEKO_TRANSFER: "Transfert Mobile Money",
+  PAYOUT_REFUND: "Remboursement Mobile Money"
 };
 
 function rows(a, limit) {
@@ -754,7 +890,7 @@ function rows(a, limit) {
   return list.map(t => {
     const out = t.FromAcc === me;
     const dateStr = new Date(t.Ts).toLocaleString("fr-FR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
-    const feeStr = (!out && Number(t.Fee) > 0) ? " • frais " + fmt(t.Fee) : "";
+    const feeStr = (Number(t.Fee) > 0) ? " • frais " + fmt(t.Fee) : "";
     const party = out ? (t.ToName ? " • " + t.ToName : "") : (t.FromName ? " • " + t.FromName : "");
     return `
       <div class="tx-row">
@@ -771,7 +907,7 @@ function rows(a, limit) {
 }
 
 function home() {
-  $("hp").textContent = (S.bizName || "Compte Business") + " • " + fmtPhone(S.phone);
+  $("hp").textContent = S.bizName || "Compte Business";
   act(async () => {
     let b;
     try {
@@ -790,7 +926,7 @@ function home() {
     if (b.businessName) {
       S.bizName = b.businessName;
       localStorage.setItem("wp_bname", b.businessName);
-      $("hp").textContent = b.businessName + " • " + fmtPhone(S.phone);
+      $("hp").textContent = b.businessName;
       $("bizTitleBadge").textContent = b.businessName;
     }
     renderBalance();
@@ -818,7 +954,7 @@ function hist() {
   });
 }
 
-/* ---------- Carte Business : QR code permanent ---------- */
+/* ---------- Carte Business : QR code permanent (numéro masqué) ---------- */
 async function ensureStaticBusinessQr() {
   if (S.staticQr) return S.staticQr;
   const r = await api({ action: "qr_generate", type: "BUSINESS" });
@@ -830,12 +966,11 @@ async function ensureStaticBusinessQr() {
 function qr() {
   act(async () => {
     $("cardBizName").textContent = S.bizName || "Commerce WôyôPay";
-    $("cardBizPhone").textContent = "+225 " + fmtPhone(S.phone);
     const code = await ensureStaticBusinessQr();
     const box = $("qrbox");
     box.innerHTML = "";
     if (window.QRCode) {
-      new QRCode(box, { text: code, width: 210, height: 210, colorDark: "#10261e", colorLight: "#ffffff" });
+      new QRCode(box, { text: code, width: 210, height: 210, colorDark: "#0f261e", colorLight: "#ffffff" });
     } else {
       box.textContent = code;
     }
@@ -843,39 +978,60 @@ function qr() {
 }
 
 function shareBusinessCard() {
-  const txt = "Payez " + (S.bizName || "mon commerce") + " avec WôyôPay (" + fmtPhone(S.phone) + ") : " + buildPayUrl("");
+  const txt = "Réglez chez " + (S.bizName || "WôyôPay Business") + " sur WôyôPay : " + buildPayUrl("");
   if (navigator.share) navigator.share({ title: "Carte WôyôPay Business", text: txt }).catch(() => {});
-  else { navigator.clipboard?.writeText(txt); toast("Infos de paiement copiées."); }
+  else { navigator.clipboard?.writeText(txt); toast("Lien de paiement copié."); }
 }
 
 /* ---------- Scanner un client ---------- */
 function stopScan() {
   cancelAnimationFrame(S.scanRaf);
+  S.scanRaf = null;
   if (S.scanStream) {
     S.scanStream.getTracks().forEach(t => t.stop());
     S.scanStream = null;
   }
+  const vid = $("scanVid");
+  if (vid) vid.srcObject = null;
+}
+
+async function openCameraStream() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    throw new Error("Caméra non prise en charge par ce navigateur.");
+  }
+  try {
+    return await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } },
+      audio: false
+    });
+  } catch (e) {
+    return await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+  }
 }
 
 async function startScan() {
+  stopScan();
   const vid = $("scanVid");
+  const st = $("scanStatus");
+  if (st) st.textContent = "Ouverture de la caméra…";
   try {
-    S.scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    S.scanStream = await openCameraStream();
     vid.srcObject = S.scanStream;
     await vid.play();
+    if (st) st.textContent = "Placez le QR code du client dans le cadre doré.";
     const cvs = document.createElement("canvas");
-    const ctx = cvs.getContext("2d");
+    const ctx = cvs.getContext("2d", { willReadFrequently: true });
     const tick = () => {
       if (!S.scanStream) return;
-      if (vid.readyState === vid.HAVE_ENOUGH_DATA) {
+      if (vid.readyState >= vid.HAVE_CURRENT_DATA && vid.videoWidth && vid.videoHeight) {
         cvs.width = vid.videoWidth;
         cvs.height = vid.videoHeight;
         ctx.drawImage(vid, 0, 0, cvs.width, cvs.height);
         const img = ctx.getImageData(0, 0, cvs.width, cvs.height);
-        const qr = window.jsQR && jsQR(img.data, img.width, img.height);
-        if (qr && qr.data) {
+        const code = window.jsQR && jsQR(img.data, img.width, img.height);
+        if (code && code.data) {
           stopScan();
-          toast("QR client détecté : " + qr.data.split("|")[1]);
+          toast("QR client détecté.");
           go("home");
           return;
         }
@@ -884,14 +1040,18 @@ async function startScan() {
     };
     S.scanRaf = requestAnimationFrame(tick);
   } catch (e) {
-    toast("Caméra indisponible. Utilisez votre carte Business pour encaisser.");
-    go("qr", "Carte Business");
+    stopScan();
+    const msg = (e && e.name === "NotAllowedError")
+      ? "Permission caméra refusée. Autorisez la caméra dans les réglages du navigateur ou utilisez votre carte Business."
+      : "Caméra indisponible sur cet appareil. Utilisez votre carte Business pour encaisser.";
+    if (st) st.textContent = msg;
+    toast(msg);
   }
 }
 
-/* ---------- Envoi de lien de paiement à distance (Render) ---------- */
+/* ---------- Envoi de lien vers l'application WôyôPay Client ---------- */
 function buildPayUrl(amt) {
-  const base = APP_URL.replace(/\/+$/, "");
+  const base = CLIENT_APP_URL.replace(/\/+$/, "");
   const params = new URLSearchParams({ pay: S.phone });
   if (S.bizName) params.set("name", S.bizName);
   if (amt && Number(amt) > 0) params.set("amount", String(Number(amt)));
@@ -899,8 +1059,17 @@ function buildPayUrl(amt) {
 }
 
 function updatePayLinkUi() {
-  $("payLinkText").textContent = buildPayUrl(S.linkAmt);
+  const url = buildPayUrl(S.linkAmt);
+  const el = $("payLinkText");
+  el.textContent = url;
+  el.href = url;
   $("linkAmtDisplay").textContent = S.linkAmt ? fmt(S.linkAmt) : "Montant libre";
+}
+
+function openPayLinkInClient(ev) {
+  if (ev) ev.preventDefault();
+  const url = buildPayUrl(S.linkAmt);
+  window.open(url, "_blank", "noopener,noreferrer");
 }
 
 function initPayLink() {
@@ -921,13 +1090,13 @@ function kp(k) {
 function copyPayLink() {
   const url = buildPayUrl(S.linkAmt);
   navigator.clipboard?.writeText(url);
-  toast("Lien de paiement copié !");
+  toast("Lien de paiement WôyôPay Client copié !");
 }
 
 function sharePayLink() {
   const url = buildPayUrl(S.linkAmt);
   const label = S.linkAmt ? (" de " + fmt(S.linkAmt)) : "";
-  const text = "Réglez votre paiement" + label + " chez " + (S.bizName || "WôyôPay Business") + " via ce lien : " + url;
+  const text = "Réglez votre paiement" + label + " chez " + (S.bizName || "WôyôPay Business") + " via WôyôPay : " + url;
   if (navigator.share) {
     navigator.share({ title: "Lien de paiement WôyôPay", text, url }).catch(() => {});
   } else {
@@ -935,16 +1104,66 @@ function sharePayLink() {
   }
 }
 
-/* ---------- Transfert vers compte Client ---------- */
+/* ---------- Transfert vers compte Client (Frais : 0,60 %) ---------- */
+function pvTc() {
+  const a = Math.round(+$("ta").value) || 0;
+  const f = Math.round(a * 0.006);
+  $("tcf").textContent = a ? ("Frais (0,60 %) : " + fmt(f) + " — total débité : " + fmt(a + f)) : "Frais : 0,60 %";
+}
+
 function toClient() {
   act(async () => {
     const a = Math.round(+$("ta").value);
     if (!(a > 0)) throw new Error("Entrez un montant valide.");
-    if (!confirm("Transférer " + fmt(a) + " vers votre compte Client ?\nFrais : 0 FCFA")) return;
+    const f = Math.round(a * 0.006);
+    if (!confirm("Transférer " + fmt(a) + " vers votre compte Client ?\nFrais (0,60 %) : " + fmt(f) + "\nTotal débité : " + fmt(a + f))) return;
     await api({ action: "business_to_client", amount: a, idem: idem("b", [a]) });
     done("b", [a]);
     $("ta").value = "";
+    pvTc();
     toast("Transfert effectué vers votre compte Client.");
+    go("home");
+  });
+}
+
+/* ---------- Transfert vers Mobile Money ---------- */
+function setOp(k) {
+  S.op = k;
+  $("mol").innerHTML = logo(k, 32);
+  $("mon").textContent = OPS[k][0];
+  closeOpSheet();
+}
+
+function openOpSheet() {
+  $("opList").innerHTML = Object.keys(OPS).map(k =>
+    `<button type="button" class="op-row ${S.op === k ? "on" : ""}" onclick="setOp('${k}')">${logo(k, 34)}<span>${OPS[k][0]}</span></button>`
+  ).join("");
+  $("opSheet").hidden = false;
+}
+
+function closeOpSheet() { $("opSheet").hidden = true; }
+
+function pvMm() {
+  const a = Math.round(+$("ma").value) || 0;
+  const f = Math.round(a * 0.03);
+  $("mf").textContent = a ? ("Frais (3 %) : " + fmt(f) + " — total débité : " + fmt(a + f)) : "Frais : 3 %";
+}
+
+function sendMm() {
+  act(async () => {
+    const op = S.op, to = norm($("mp").value), n = $("mn").value.trim(), a = Math.round(+$("ma").value);
+    if (!to || !n || !(a > 0)) throw new Error("Renseignez le nom, le numéro et le montant.");
+    const f = Math.round(a * 0.03);
+    if (!confirm("Envoyer " + fmt(a) + " vers " + OPS[op][0] + " (" + to + ") ?\nFrais : " + fmt(f) + "\nTotal débité : " + fmt(a + f))) return;
+    const v = [op, to, n, a];
+    try {
+      await api({ action: "jeko_transfer", fromType: "BUSINESS", recipientPhone: "225" + to, name: n, operator: op, amount: a, idem: idem("bm", v) });
+    } catch (e) {
+      await api({ action: "transfer_mobile", fromType: "BUSINESS", to, name: n, operator: op, amount: a, idem: idem("bm", v) });
+    }
+    done("bm", v);
+    $("ma").value = "";
+    toast("Transfert Mobile Money envoyé.");
     go("home");
   });
 }
